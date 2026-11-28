@@ -1,0 +1,197 @@
+:root {
+  /* Palette: https://colorhunt.co/palette/9fa0ffd5e8e6fff3e3ff7171 */
+  --lavender: #9fa0ff;
+  --mint: #d5e8e6;
+  --cream: #fff3e3;
+  --coral: #ff7171;
+
+  --background: var(--cream);
+  --surface: #ffffff;
+  --surface-tint: #fffaf2;
+  --foreground: #241f1a;
+  --muted: #6b6257;
+  --border: #e3d6c4;
+
+  /* Darkened for AA contrast; the raw palette hues are used for tints, badges and illustration. */
+  --accent: #4a4fe0;
+  --accent-soft: var(--lavender);
+  --accent-text: #ffffff;
+  --focus: #4a4fe0;
+
+  --danger: #c23b3b;
+  --danger-soft: #fdeeea; /* a paler tint of coral; the raw palette coral is too dark for body text on top */
+  --success: #2f6f4a;
+  --success-soft: var(--mint);
+
+  --warning-bg: #fff0d6;
+  --warning-border: #b45309;
+  --warning-text: #7a3e00;
+  --warning-text-soft: #7a3e00;
+
+  --font-sans: var(--font-display), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #15131c;
+    --surface: #1e1c27;
+    --surface-tint: #24212f;
+    --foreground: #f1eee8;
+    --muted: #b2a99e;
+    --border: #3a3447;
+
+    --accent: #b9baff;
+    --accent-soft: #35335c;
+    --accent-text: #15131c;
+    --focus: #b9baff;
+
+    --danger: #ff9a9a;
+    --danger-soft: #4a2730;
+    --success: #7ee2b8;
+    --success-soft: #1f3b33;
+
+    --warning-bg: #3b2a05;
+    --warning-border: #f0a92e;
+    --warning-text: #ffd889;
+    --warning-text-soft: #f5c76a;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1, "cv01" 1;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* One visible focus style for every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h2:focus {
+  outline: none;
+}
+
+h2:focus-visible {
+  outline: 3px solid var(--focus);
+}
+
+select,
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+select,
+input[type="text"],
+input[type="file"],
+textarea {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  max-width: 100%;
+}
+
+.button {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-tint);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 2px solid var(--focus);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+}
+
+/* Wider variant for screens with a side-by-side layout (e.g. suggestions + live preview). */
+.page--wide {
+  max-width: 1180px;
+}

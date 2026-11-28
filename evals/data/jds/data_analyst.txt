@@ -1,0 +1,22 @@
+Data Analyst
+
+We are looking for a Data Analyst to help our teams make decisions backed by data.
+
+Responsibilities:
+- Build and maintain dashboards and recurring reports for business stakeholders.
+- Write SQL queries against our data warehouse to answer ad-hoc business questions.
+- Partner with product and operations teams to define and track key metrics.
+- Clean, validate, and document datasets used across the company.
+
+Required skills:
+- Strong SQL skills, including joins, window functions, and query optimization.
+- Experience with a BI tool such as Tableau, Looker, or Power BI.
+- Experience with Python for data analysis (pandas).
+- Clear written and verbal communication of analytical findings.
+
+Preferred skills:
+- Experience with a cloud data warehouse (Snowflake, BigQuery, or Redshift).
+- Experience with dbt or a similar data transformation tool.
+- Prior experience in a fast-moving startup environment.
+
+Seniority: 2+ years of relevant experience.
