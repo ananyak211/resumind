@@ -1,0 +1,22 @@
+Platform Engineer
+
+We're hiring a Platform Engineer to help build and run the internal services our product teams depend on.
+
+Responsibilities:
+- Build and maintain internal tools and APIs used by other engineering teams.
+- Operate production services, including on-call rotations and incident response.
+- Improve reliability, observability, and developer experience across our backend systems.
+- Collaborate with product engineers to understand their infrastructure needs.
+
+Required skills:
+- Strong experience with Python or a similar backend language.
+- Experience with relational databases such as PostgreSQL.
+- Experience building and maintaining REST APIs.
+- Comfort working in a Linux environment.
+
+Preferred skills:
+- Experience with container orchestration (Kubernetes).
+- Experience with infrastructure as code (Terraform or similar).
+- Familiarity with CI/CD pipelines.
+
+Seniority: Mid-level, 3+ years of relevant experience.

@@ -1,0 +1,19 @@
+Senior Backend Engineer — Payments Platform
+
+About the role
+You will design and operate the services that move money for our merchants.
+
+What you'll do
+- Design, build and maintain payment APIs in Python.
+- Own on-call for the payments platform and lead incident reviews.
+- Partner with product managers to scope new features.
+
+Requirements
+- 5+ years of backend development experience
+- Strong Python
+- Experience with PostgreSQL
+- Experience designing REST APIs
+
+Nice to have
+- Kubernetes
+- Experience in fintech

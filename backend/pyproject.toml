@@ -1,0 +1,32 @@
+[project]
+name = "resume-career-assistant-backend"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic-settings>=2.4",
+    "python-docx>=1.1",
+    "openai>=1.0",
+    "python-multipart>=0.0.20",
+    "pypdf>=5.0",
+    "posthog>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx2>=2.16",
+    "msoffcrypto-tool>=5.4",
+    "reportlab>=4.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

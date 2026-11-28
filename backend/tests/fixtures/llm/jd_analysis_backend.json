@@ -1,0 +1,8 @@
+{
+  "role_title": "Senior Backend Engineer",
+  "required_skills": ["5+ years of backend development experience", "Strong Python", "Experience with PostgreSQL", "Experience designing REST APIs", "Microservices"],
+  "preferred_skills": ["Kubernetes", "Experience in fintech"],
+  "responsibilities": ["Design, build and maintain payment APIs in Python.", "Own on-call for the payments platform and lead incident reviews.", "Partner with product managers to scope new features."],
+  "tools": ["Python", "PostgreSQL", "Kubernetes", "python"],
+  "seniority": "Senior"
+}
