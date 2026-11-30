@@ -168,4 +168,56 @@ describe("JobForm", () => {
 
     await vi.waitFor(() => expect(onReady).toHaveBeenCalledWith("job-1"));
   });
+
+  it("fetches a pasted job link and fills in the description and company", async () => {
+    const api = mockApi({
+      "POST /jobs/fetch-url": {
+        body: { text: "Senior Backend Engineer role requiring Python.", suggested_company: "Acme Corp" },
+      },
+    });
+    const { user, company, textarea } = setup();
+
+    await user.type(screen.getByLabelText("Job posting link (optional)"), "https://acme.com/careers/123");
+    await user.click(screen.getByRole("button", { name: "Fetch" }));
+
+    await vi.waitFor(() => expect(textarea.value).toBe("Senior Backend Engineer role requiring Python."));
+    expect(company.value).toBe("Acme Corp");
+    expect(api.bodyOf("POST /jobs/fetch-url")).toEqual({ url: "https://acme.com/careers/123" });
+  });
+
+  it("doesn't overwrite a company name the user already typed", async () => {
+    mockApi({
+      "POST /jobs/fetch-url": { body: { text: "Some job text.", suggested_company: "Acme Corp" } },
+    });
+    const { user, company } = setup();
+
+    await fillCompany(user, company, "Globex");
+    await user.type(screen.getByLabelText("Job posting link (optional)"), "https://acme.com/careers/123");
+    await user.click(screen.getByRole("button", { name: "Fetch" }));
+
+    await vi.waitFor(() => expect(company.value).toBe("Globex"));
+  });
+
+  it("shows a clear error when the link can't be fetched, without touching the description", async () => {
+    mockApi({
+      "POST /jobs/fetch-url": { status: 422, body: { error: { code: "fetch_failed", message: "x" } } },
+    });
+    const { user, textarea } = setup();
+
+    await user.type(screen.getByLabelText("Job posting link (optional)"), "https://blocked.example/job");
+    await user.click(screen.getByRole("button", { name: "Fetch" }));
+
+    expect((await screen.findByRole("alert")).textContent).toMatch(/couldn't reach that page/i);
+    expect(textarea.value).toBe("");
+  });
+
+  it("asks for a link before fetching", async () => {
+    const api = mockApi({});
+    const { user } = setup();
+
+    await user.click(screen.getByRole("button", { name: "Fetch" }));
+
+    expect(screen.getByRole("alert").textContent).toBe("Paste a job posting link first.");
+    expect(api.calls).toHaveLength(0);
+  });
 });

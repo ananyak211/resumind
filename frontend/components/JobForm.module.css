@@ -60,3 +60,25 @@
 .companyInput[aria-invalid="true"] {
   border-color: var(--danger);
 }
+
+.urlRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 4px;
+}
+
+.urlInput {
+  flex: 1;
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.urlInput[aria-invalid="true"] {
+  border-color: var(--danger);
+}
