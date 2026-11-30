@@ -211,6 +211,38 @@ def test_openrouter_transport_maps_refusals_and_api_errors(
         _call(_transport(lambda request: response), prompts_dir)
 
 
+@pytest.mark.parametrize(
+    ("status_code", "expected_fragment"),
+    [
+        (401, "billing/auth"),
+        (402, "billing/auth"),
+        (403, "billing/auth"),
+        (429, "rate limited"),
+    ],
+)
+def test_openrouter_transport_distinguishes_terminal_from_rate_limited_api_errors(
+    prompts_dir: Path, status_code: int, expected_fragment: str
+) -> None:
+    response = httpx2.Response(status_code, json={"error": {"type": "api_error", "message": "x"}})
+
+    with pytest.raises(LLMUnavailableError) as excinfo:
+        _call(_transport(lambda request: response), prompts_dir)
+
+    assert str(status_code) in str(excinfo.value)
+    assert expected_fragment in str(excinfo.value)
+
+
+def test_openrouter_transport_keeps_a_generic_message_for_other_api_errors(prompts_dir: Path) -> None:
+    response = httpx2.Response(400, json={"error": {"type": "api_error", "message": "x"}})
+
+    with pytest.raises(LLMUnavailableError) as excinfo:
+        _call(_transport(lambda request: response), prompts_dir)
+
+    assert "billing/auth" not in str(excinfo.value)
+    assert "rate limited" not in str(excinfo.value)
+    assert "400" in str(excinfo.value)
+
+
 def test_openrouter_transport_treats_a_truncated_response_like_any_other_invalid_output(
     prompts_dir: Path,
 ) -> None:
