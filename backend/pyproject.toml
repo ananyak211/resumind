@@ -11,12 +11,13 @@ dependencies = [
     "python-multipart>=0.0.20",
     "pypdf>=5.0",
     "posthog>=3.7",
+    "httpx2>=2.16",
+    "beautifulsoup4>=4.12",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
-    "httpx2>=2.16",
     "msoffcrypto-tool>=5.4",
     "reportlab>=4.0",
 ]

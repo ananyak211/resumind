@@ -28,6 +28,17 @@ class JobCreate(BaseModel):
     company: str  # required: JDs don't reliably name the employer, so we ask rather than extract it
 
 
+class JobUrlFetch(BaseModel):
+    url: str
+
+
+class JobUrlFetched(BaseModel):
+    text: str
+    # A rough, optional guess at the employer from the page itself (e.g. og:site_name) -
+    # always just a suggestion the user can overwrite; never the final company value.
+    suggested_company: str | None
+
+
 class TaskAccepted(BaseModel):
     task_id: str
     status: TaskStatus

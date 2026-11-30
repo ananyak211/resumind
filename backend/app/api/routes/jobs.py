@@ -16,13 +16,31 @@ from app.schemas.api import (
     JobAccepted,
     JobCreate,
     JobResponse,
+    JobUrlFetch,
+    JobUrlFetched,
     RequirementsEdit,
 )
 from app.schemas.tailoring import Requirement
 from app.services.jd_analysis import MIN_JD_CHARACTERS, analyze_jd
+from app.services.job_fetch import JobFetchError, fetch_job_posting
 from app.storage.repository import JobRecord
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
+
+
+@router.post("/fetch-url")
+def fetch_url(body: JobUrlFetch, user: CurrentUser) -> JobUrlFetched:
+    """Pulls the text off a pasted job-posting link so the user doesn't have to copy it in
+    by hand. Returned text still goes through the same length/content checks as pasted text
+    when the job is actually created - this endpoint only pre-fills the form."""
+    url = body.url.strip()
+    if not url:
+        raise ApiError(422, "empty_url", "Paste a job posting link.")
+    try:
+        text, suggested_company = fetch_job_posting(url)
+    except JobFetchError as exc:
+        raise ApiError(422, exc.code, exc.message) from None
+    return JobUrlFetched(text=text[:MAX_JD_CHARACTERS], suggested_company=suggested_company)
 
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED)

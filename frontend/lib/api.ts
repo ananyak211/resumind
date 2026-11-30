@@ -74,6 +74,15 @@ export function createJob(
   });
 }
 
+/** Pulls the text off a pasted job-posting link; just pre-fills the form, nothing is saved. */
+export function fetchJobUrl(url: string): Promise<{ text: string; suggested_company: string | null }> {
+  return request("/jobs/fetch-url", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url }),
+  });
+}
+
 export function editRequirements(jobId: string, edit: { remove?: string[]; add?: string[] }): Promise<Job> {
   return request<Job>(`/jobs/${encodeURIComponent(jobId)}/requirements`, {
     method: "PATCH",
