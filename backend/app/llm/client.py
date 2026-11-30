@@ -133,6 +133,15 @@ class OpenRouterTransport:
         except openai.APITimeoutError:
             raise LLMTimeoutError("LLM request timed out") from None
         except openai.APIStatusError as exc:
+            if exc.status_code in (401, 402, 403):
+                logger.warning("llm.api_error status=%d category=auth_or_billing", exc.status_code)
+                raise LLMUnavailableError(
+                    f"LLM API error (status {exc.status_code}): likely billing/auth - check OpenRouter credit"
+                ) from None
+            if exc.status_code == 429:
+                logger.warning("llm.api_error status=%d category=rate_limited", exc.status_code)
+                raise LLMUnavailableError(f"LLM API error (status {exc.status_code}): rate limited") from None
+            logger.warning("llm.api_error status=%d category=other", exc.status_code)
             raise LLMUnavailableError(f"LLM API error (status {exc.status_code})") from None
         except openai.APIConnectionError:
             raise LLMUnavailableError("could not reach the LLM API") from None

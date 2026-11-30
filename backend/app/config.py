@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # id, e.g. "anthropic/claude-opus-5" - see https://openrouter.ai/models for others.
     openrouter_api_key: SecretStr | None = None
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    llm_model: str = "anthropic/claude-opus-5"
+    llm_model: str = "openai/gpt-4o-mini"
     llm_timeout_seconds: float = 60.0
     llm_max_retries: int = 2
     llm_max_concurrency: int = 4  # parallel LLM calls per suggestion run
