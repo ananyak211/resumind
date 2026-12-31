@@ -36,7 +36,7 @@ export function KanbanBoard({ applications, onMove, onOpen }: Props) {
             if (dragId.current) onMove(dragId.current, column.status);
             dragId.current = null;
           }}
-          className="flex w-64 shrink-0 flex-col gap-2 rounded-lg bg-muted/40 p-2"
+          className="flex w-64 shrink-0 flex-col gap-2 rounded-[10px] border border-border bg-white p-2"
         >
           <h3 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{column.label}</h3>
           {applications
@@ -48,7 +48,7 @@ export function KanbanBoard({ applications, onMove, onOpen }: Props) {
                 draggable
                 onDragStart={() => (dragId.current = app.id)}
                 onClick={() => onOpen(app.id)}
-                className="flex flex-col gap-0.5 rounded-md border border-border bg-card p-2 text-left text-sm shadow-sm"
+                className="flex flex-col gap-0.5 rounded-md border border-border bg-[#f7fbff] p-2 text-left text-sm"
               >
                 <span className="font-medium">{app.jobs?.title ?? "Untitled"}</span>
                 <span className="text-xs text-muted-foreground">{app.jobs?.company ?? "—"}</span>

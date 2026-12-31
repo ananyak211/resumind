@@ -57,7 +57,7 @@ export function JobDetail({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="text-xl font-semibold">{job.title ?? "Untitled role"}</h2>
+        <h2 className="font-display text-2xl">{job.title ?? "Untitled role"}</h2>
         <p className="text-sm text-muted-foreground">
           {job.company} {job.location ? `· ${job.location}` : ""}
         </p>
@@ -88,7 +88,7 @@ export function JobDetail({ id }: { id: string }) {
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold">Requirements</h3>
+        <h3 className="mb-2 font-display text-lg">Requirements</h3>
         <ul className="flex flex-col gap-1">
           {requirements.map((r) => (
             <li key={r.id} className="rounded-md border border-border p-2 text-sm">
@@ -99,7 +99,7 @@ export function JobDetail({ id }: { id: string }) {
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold">Full description</h3>
+        <h3 className="mb-2 font-display text-lg">Full description</h3>
         <p className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-md border border-border p-3 text-sm text-muted-foreground">
           {job.raw_text}
         </p>

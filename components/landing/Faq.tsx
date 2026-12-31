@@ -29,7 +29,7 @@ export const FAQ_ITEMS = [
   },
 ];
 
-/** PRD 3.1 FAQ accordion. */
+/** FAQ accordion for the landing page. */
 export function Faq() {
   return (
     <Accordion type="single" collapsible className="mx-auto max-w-2xl">

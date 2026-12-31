@@ -102,8 +102,9 @@ export function AnalysisPage() {
 
   if (!hasRun) {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-[10px] border border-border bg-card p-6">
-        <p className="text-sm text-muted-foreground">See how strong your resume is and what to fix first.</p>
+      <div className="flex flex-col items-start gap-3 rounded-[10px] border border-border bg-white p-6">
+        <h2 className="font-display text-2xl">Analyse your resume</h2>
+        <p className="font-italic text-base text-muted-foreground">See how strong your resume is and what to fix first.</p>
         <Button type="button" onClick={startAnalysis} disabled={!resumeId}>
           Analyse my resume
         </Button>
@@ -115,7 +116,7 @@ export function AnalysisPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between rounded-[10px] border border-border bg-card p-4">
+      <div className="flex items-center justify-between rounded-[10px] border border-border bg-white p-4">
         <div className="flex items-center gap-3">
           <ScoreRing score={score} />
           <p className="text-sm text-muted-foreground">Score out of 100</p>

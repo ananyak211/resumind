@@ -57,9 +57,9 @@ export function InsightsPage() {
 
   if (!data.has_enough_data) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-8 text-center">
-        <p className="font-medium">Not enough applications yet</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <div className="rounded-[10px] border border-dashed border-border bg-white p-8 text-center">
+        <p className="font-display text-2xl">Not enough applications yet</p>
+        <p className="font-italic mt-1 text-base text-muted-foreground">
           Insights appear once you have at least 5 applications in your tracker ({data.total_applications} so far).
         </p>
       </div>
@@ -73,7 +73,7 @@ export function InsightsPage() {
       )}
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold">Funnel</h3>
+        <h3 className="mb-2 font-display text-xl">Funnel</h3>
         <ResponsiveContainer width="100%" height={220}>
           <BarChart data={data.funnel}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -86,22 +86,22 @@ export function InsightsPage() {
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold">Response rate by role</h3>
+        <h3 className="mb-2 font-display text-xl">Response rate by role</h3>
         <GroupBarChart data={data.response_rate_by_role ?? []} label="role" />
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold">Response rate by source</h3>
+        <h3 className="mb-2 font-display text-xl">Response rate by source</h3>
         <GroupBarChart data={data.response_rate_by_source ?? []} label="source" />
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold">Response rate by coverage band</h3>
+        <h3 className="mb-2 font-display text-xl">Response rate by coverage band</h3>
         <GroupBarChart data={data.response_rate_by_coverage_band ?? []} label="coverage band" />
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold">Weekly activity</h3>
+        <h3 className="mb-2 font-display text-xl">Weekly activity</h3>
         {(data.weekly_activity ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground">No activity yet.</p>
         ) : (
@@ -121,7 +121,7 @@ export function InsightsPage() {
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold">Skills to build next</h3>
+        <h3 className="mb-2 font-display text-xl">Skills to build next</h3>
         {(data.most_missing_requirements ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground">No frequently missing requirements yet.</p>
         ) : (

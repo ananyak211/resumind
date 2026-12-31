@@ -122,7 +122,7 @@ export function NewTailorForm() {
   }
 
   return (
-    <div className="flex max-w-2xl flex-col gap-4 rounded-[10px] border border-border bg-card p-5">
+    <div className="flex max-w-2xl flex-col gap-4 rounded-[10px] border border-border bg-white p-5">
       <div className="flex flex-col gap-1.5">
         <label htmlFor="jd-text" className="text-sm font-medium">
           Job description

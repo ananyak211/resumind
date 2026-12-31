@@ -126,7 +126,7 @@ export function ReviewStep({ resumeId, onConfirmed }: Props) {
             const dateWarning = entryWarnings.some((w) => w.field === "start");
             const orgWarning = entryWarnings.some((w) => w.field === "org");
             return (
-              <div key={entry.id} className="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-3">
+              <div key={entry.id} className="flex flex-col gap-2 rounded-[10px] border border-border bg-white p-3">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <Input
                     aria-label="Title"

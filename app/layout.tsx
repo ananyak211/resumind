@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 import { MotionProvider } from "@/components/marketing/MotionProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { ROOT_METADATA } from "@/lib/site-metadata";
 
 const geist = Geist({
   variable: "--font-sans",
@@ -17,10 +18,14 @@ const bricolage = Bricolage_Grotesque({
   weight: ["700", "800"],
 });
 
-export const metadata: Metadata = {
-  title: "Resumind",
-  description: "Tailor your resume for every job, using only facts you already have.",
-};
+const instrument = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+export const metadata: Metadata = ROOT_METADATA;
 
 export default function RootLayout({
   children,
@@ -28,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`${geist.variable} ${bricolage.variable} ${instrument.variable}`}>
       <body className="antialiased">
         <MotionProvider>
           <TooltipProvider>

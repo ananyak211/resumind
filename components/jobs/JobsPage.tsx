@@ -49,9 +49,12 @@ export function JobsPage() {
 
   if (recommendations.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground">
-        No recommendations yet. Set your target roles in Settings and check back after the next daily refresh.
-      </p>
+      <div className="rounded-[10px] border border-border bg-white p-6">
+        <h2 className="font-display text-2xl">No recommendations yet</h2>
+        <p className="font-italic mt-2 text-base text-muted-foreground">
+          Set your target roles in Settings and check back after the next daily refresh.
+        </p>
+      </div>
     );
   }
 

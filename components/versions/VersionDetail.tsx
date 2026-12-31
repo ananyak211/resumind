@@ -166,7 +166,7 @@ export function VersionDetail({ versionId }: { versionId: string }) {
       {version.kind === "tailored" && (
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <h3 className="text-sm font-semibold">Changes from the base master (M7-4)</h3>
+            <h3 className="font-display text-lg">Changes from the base master (M7-4)</h3>
             {diff.length === 0 && <p className="text-sm text-muted-foreground">No bullets differ from the base master.</p>}
             {diff.map((d) => (
               <div key={d.bulletId} className="rounded-md border border-border p-3">
@@ -176,7 +176,7 @@ export function VersionDetail({ versionId }: { versionId: string }) {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h3 className="text-sm font-semibold">Accepted suggestions</h3>
+            <h3 className="font-display text-lg">Accepted suggestions</h3>
             {suggestions.length === 0 && <p className="text-sm text-muted-foreground">No suggestions were accepted.</p>}
             {suggestions.map((s) => (
               <div key={s.id} className="rounded-md border border-border p-3 text-sm">
@@ -187,7 +187,7 @@ export function VersionDetail({ versionId }: { versionId: string }) {
 
             {job && (
               <>
-                <h3 className="mt-2 text-sm font-semibold">Job description</h3>
+                <h3 className="mt-2 font-display text-lg">Job description</h3>
                 <p className="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-md border border-border p-3 text-xs text-muted-foreground">
                   {job.raw_text}
                 </p>

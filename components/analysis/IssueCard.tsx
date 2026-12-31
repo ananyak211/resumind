@@ -98,7 +98,7 @@ export function IssueCard({ issue, onChanged }: { issue: AnalysisIssue; onChange
   }
 
   return (
-    <div className={`flex flex-col gap-2 rounded-[10px] border bg-card p-4 ${decided ? "opacity-70" : "border-border"}`}>
+    <div className={`flex flex-col gap-2 rounded-[10px] border bg-white p-4 ${decided ? "opacity-70" : "border-border"}`}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="outline" className={SEVERITY_CLASS[issue.severity]}>
           {issue.severity} · −{points}
@@ -108,7 +108,7 @@ export function IssueCard({ issue, onChanged }: { issue: AnalysisIssue; onChange
             {issue.status}
           </Badge>
         )}
-        <h3 className="text-sm font-semibold">{issue.title}</h3>
+        <h3 className="font-display text-lg">{issue.title}</h3>
       </div>
 
       {issue.found && (
@@ -137,7 +137,7 @@ export function IssueCard({ issue, onChanged }: { issue: AnalysisIssue; onChange
       )}
 
       {proposed && (
-        <div className="flex flex-col gap-2 rounded-md border border-border bg-card p-2">
+        <div className="flex flex-col gap-2 rounded-md border border-border bg-white p-2">
           <p className="text-sm">{proposed}</p>
           <div className="flex gap-2">
             <Button type="button" size="sm" disabled={busy} onClick={() => accept(proposed)}>
