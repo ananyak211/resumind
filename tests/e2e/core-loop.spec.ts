@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
  *
  * This cannot run to completion in an environment without a real, configured Supabase project
  * (NEXT_PUBLIC_SUPABASE_URL/NEXT_PUBLIC_SUPABASE_ANON_KEY/SUPABASE_SERVICE_ROLE_KEY) with email
- * auth enabled, a reachable document service (DOC_SERVICE_URL) and LLM credentials
+ * auth enabled, a local Chromium for PDF rendering (`npx playwright install chromium`), LLM credentials
  * (LLM_API_KEY/LLM_MODEL_REWRITE/LLM_MODEL_JUDGE/EMBEDDING_MODEL), and an Inngest dev server
  * running alongside `next dev` - without those, `middleware.ts` 500s on every request (it
  * calls `createServerClient` unconditionally), confirmed by running `npm run dev` here and
@@ -96,7 +96,7 @@ test("core loop: sign up -> upload -> review -> paste JD -> accept suggestions -
   ]);
   expect(pdfDownload.suggestedFilename()).toMatch(/\.pdf$/);
 
-  // Sanity check that the document service actually produced real files, not empty stubs.
+  // Sanity check that export actually produced real files, not empty stubs.
   expect((await docxDownload.path())).toBeTruthy();
   expect((await pdfDownload.path())).toBeTruthy();
 });

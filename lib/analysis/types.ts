@@ -17,7 +17,7 @@ export interface IssueCandidate {
   bullet_id: string | null;
 }
 
-/** Structural signals Module 1's doc service can see in the original DOCX but the content
+/** Structural signals lib/doc can see in the original DOCX but the content
  * JSON itself doesn't carry (M3-3's ATS risks) - null fields mean "unknown for this resume"
  * (a PDF-sourced/template-mode master has no original DOCX to scan). */
 export interface AtsRisks {

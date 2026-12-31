@@ -3,14 +3,14 @@ import "server-only";
 import { NonRetriableError } from "inngest";
 
 import { extractFacts } from "@/lib/llm/fact-extraction";
-import { DocServiceError, parseContentOrThrow, parseResume } from "@/lib/doc-service";
+import { DocError, parseContentOrThrow, parseResume } from "@/lib/doc";
 import { inngest } from "@/lib/inngest";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ownerPath } from "@/lib/types/storage";
 
 /**
- * Module 1's parse job (PRD 17.1 step 1, M1-3/M1-4/M1-6): downloads the original upload, calls
- * the document service to structure it, builds the fact ledger (P1), and writes the first
+ * Module 1's parse job (PRD 17.1 step 1, M1-3/M1-4/M1-6): downloads the original upload,
+ * validates and structures it (lib/doc), builds the fact ledger (P1), and writes the first
  * master version. Triggered by POST /api/resumes after it stores the original and creates the
  * `resumes` row.
  */
@@ -32,25 +32,31 @@ export const parseResumeFunction = inngest.createFunction(
       return Buffer.from(await data.arrayBuffer()).toString("base64");
     });
 
-    let parsed;
-    try {
-      parsed = await step.run("call-doc-service", async () => {
-        const blob = new Blob([Buffer.from(fileBytes, "base64")]);
-        const filename = resume.original_path.split("/").pop() ?? `resume.${resume.source_format}`;
-        const result = await parseResume(blob, filename);
-        return { ...result, content: parseContentOrThrow(result.content) };
-      });
-    } catch (error) {
-      // Every error state in PRD section 4 (wrong type, too large, password-protected, empty,
-      // image-only) arrives here as a DocServiceError - recorded so the client can show it,
-      // then the job stops cleanly rather than retrying something that will never succeed.
-      const code = error instanceof DocServiceError ? error.code : "internal_error";
-      const message = error instanceof Error ? error.message : "Something went wrong.";
+    // An upload that fails validation (wrong type, too large, password-protected, empty,
+    // image-only - PRD section 4) comes back as a value rather than a thrown error: retrying it
+    // can never succeed, and Inngest re-serializes thrown errors so their code would be lost.
+    const outcome = await step
+      .run("parse-document", async () => {
+        try {
+          const result = await parseResume(new Uint8Array(Buffer.from(fileBytes, "base64")));
+          return { ok: true as const, ...result, content: parseContentOrThrow(result.content) };
+        } catch (error) {
+          if (error instanceof DocError) return { ok: false as const, code: error.code, message: error.message };
+          throw error;
+        }
+      })
+      .catch(() => ({ ok: false as const, code: "internal_error", message: "Something went wrong reading this file. Try again." }));
+
+    if (!outcome.ok) {
       await step.run("record-parse-failure", async () => {
-        await supabase.from("resumes").update({ parse_status: "failed", parse_error: { code, message } }).eq("id", resumeId);
+        await supabase
+          .from("resumes")
+          .update({ parse_status: "failed", parse_error: { code: outcome.code, message: outcome.message } })
+          .eq("id", resumeId);
       });
-      throw new NonRetriableError(message);
+      throw new NonRetriableError(outcome.message);
     }
+    const parsed = outcome;
 
     const versionId: string = await step.run("create-master-version", async () => {
       const { data, error } = await supabase

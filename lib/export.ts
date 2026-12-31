@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { exportDocx, exportPdf, renderTemplate, type ExportDocxResponse, type RenderTemplateResponse } from "@/lib/doc-service";
+import { exportDocx, exportPdf, renderTemplate, type ExportDocxResponse, type RenderTemplateResponse } from "@/lib/doc";
 import { diffBulletsAgainstParent } from "@/lib/resume-versions";
 import type { ResumeContent } from "@/lib/types/resume-content";
 import { ownerPath } from "@/lib/types/storage";
@@ -21,21 +21,19 @@ export interface ExportOutcome {
  * file to PDF if asked - never regenerates from scratch. `changes` is only the bullets that
  * actually differ from the version's parent (see diffBulletsAgainstParent). */
 export async function exportNative(
-  originalBlob: Blob,
-  originalFilename: string,
+  original: Uint8Array,
   content: ResumeContent,
   parentContent: ResumeContent | null,
   format: ExportFormat,
 ): Promise<ExportOutcome> {
   const changes = diffBulletsAgainstParent(content, parentContent);
-  const docxResult = await exportDocx(originalBlob, originalFilename, changes);
+  const docxResult = await exportDocx(original, changes);
 
   if (format === "docx") {
     return { bytesBase64: docxResult.docx_base64, warnings: docxResult.warnings, fidelity: docxResult.fidelity };
   }
 
-  const docxBytes = Buffer.from(docxResult.docx_base64, "base64");
-  const pdfResult = await exportPdf(new Blob([docxBytes]), "export.docx");
+  const pdfResult = await exportPdf(new Uint8Array(Buffer.from(docxResult.docx_base64, "base64")));
   return { bytesBase64: pdfResult.pdf_base64, warnings: docxResult.warnings, fidelity: docxResult.fidelity };
 }
 

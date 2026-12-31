@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { splitParagraphsHtml } from "@/lib/cover-letters/html";
-import { renderCoverLetter } from "@/lib/doc-service";
+import { renderCoverLetter } from "@/lib/doc";
 import { createClient } from "@/lib/supabase/server";
 import { ownerPath } from "@/lib/types/storage";
 import type { ResumeContent } from "@/lib/types/resume-content";
@@ -12,6 +12,9 @@ function errorResponse(status: number, code: string, message: string) {
 }
 
 const exportSchema = z.object({ format: z.enum(["docx", "pdf"]) });
+
+// Rendering runs headless Chromium (lib/doc/pdf.ts) for the PDF and the page count.
+export const maxDuration = 60;
 const SIGNED_URL_EXPIRY_SECONDS = 15 * 60; // PRD: signed URLs expire in 15 minutes
 
 /** POST /api/cover-letters/:id/export (PRD 16.5, M6-6): always rendered fresh - the DOCX/PDF
@@ -49,13 +52,18 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (fileData) originalDocxBase64 = Buffer.from(await fileData.arrayBuffer()).toString("base64");
   }
 
-  const result = await renderCoverLetter({
-    contact_name: profile?.full_name ?? contact?.name ?? "",
-    contact_line: contactLine,
-    body_paragraphs: splitParagraphsHtml(coverLetter.content),
-    original_docx_base64: originalDocxBase64,
-    format: parsed.data.format,
-  });
+  let result: Awaited<ReturnType<typeof renderCoverLetter>>;
+  try {
+    result = await renderCoverLetter({
+      contact_name: profile?.full_name ?? contact?.name ?? "",
+      contact_line: contactLine,
+      body_paragraphs: splitParagraphsHtml(coverLetter.content),
+      original_docx_base64: originalDocxBase64,
+      format: parsed.data.format,
+    });
+  } catch {
+    return errorResponse(500, "export_failed", "Could not export this cover letter. Try again.");
+  }
 
   const bytesBase64 = parsed.data.format === "pdf" ? result.pdf_base64! : result.docx_base64!;
   const bytes = Buffer.from(bytesBase64, "base64");

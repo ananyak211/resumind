@@ -56,9 +56,9 @@ export function withBulletText(content: ResumeContent, bulletId: string, text: s
 }
 
 /** Which bullets actually changed between a version and its parent (walking
- * parent_version_id) - only these should ever be sent to /export-docx, since sending an
+ * parent_version_id) - only these should ever be sent to the DOCX export, since sending an
  * unchanged bullet would still collapse its multi-run formatting to the first run for no
- * reason (see services/doc/app/export.py's documented compromise). No parent (the very first
+ * reason (see lib/doc/export-docx.ts). No parent (the very first
  * master, straight from parsing) means nothing has been edited yet: no changes at all. */
 export function diffBulletsAgainstParent(
   content: ResumeContent,

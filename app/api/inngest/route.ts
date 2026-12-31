@@ -8,6 +8,9 @@ import { refreshRecommendationsFunction } from "@/lib/inngest/functions/refresh-
 import { runTailorSessionFunction } from "@/lib/inngest/functions/run-tailor-session";
 import { sendReminderEmailsFunction } from "@/lib/inngest/functions/send-reminder-emails";
 
+// Parsing renders DOCX uploads in headless Chromium to check the page limit (lib/doc).
+export const maxDuration = 60;
+
 // Each Inngest-backed job (parse, analyse, tailor, export, recommendations refresh, reminders)
 // is added here as its milestone builds it.
 export const { GET, POST, PUT } = serve({

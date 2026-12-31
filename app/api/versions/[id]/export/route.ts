@@ -11,6 +11,9 @@ const exportRequestSchema = z.object({
   file_name: z.string().optional(),
 });
 
+// Export renders the document in headless Chromium (lib/doc/pdf.ts) for PDFs and page counts.
+export const maxDuration = 60;
+
 function errorResponse(status: number, code: string, message: string) {
   return NextResponse.json({ error: { code, message } }, { status });
 }
@@ -100,6 +103,5 @@ async function exportNativeFromStorage(
     if (parent) parentContent = resumeContentSchema.parse(parent.content);
   }
 
-  const filename = resume.original_path.split("/").pop() ?? "resume.docx";
-  return exportNative(originalFile, filename, content, parentContent, format);
+  return exportNative(new Uint8Array(await originalFile.arrayBuffer()), content, parentContent, format);
 }

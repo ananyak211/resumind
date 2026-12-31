@@ -73,7 +73,7 @@ export type ParseWarning = z.infer<typeof parseWarningSchema>;
 export const resumeContentSchema = z.object({
   contact: contactSchema,
   sections: z.array(sectionSchema),
-  /** Not part of PRD 16.4's own shape - low-confidence flags from the doc service's parse
+  /** Not part of PRD 16.4's own shape - low-confidence flags from the parser (lib/doc)
    * (M1-7: "low-confidence fields highlighted amber"), carried on the master version only long
    * enough for the review screen to render them and for a correction to clear them. Absent on
    * any version after the user confirms the review. */

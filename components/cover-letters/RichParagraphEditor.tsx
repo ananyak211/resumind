@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 /**
  * M6-5's "rich-text editor": bold and italic only - every other StarterKit node (headings,
  * lists, blockquote, code block, horizontal rule) is disabled so the stored HTML is always
- * exactly one `<p>` of inline text (see lib/cover-letters/html.ts and services/doc/app/
- * richtext.py, which only ever parse <strong>/<em> inline formatting).
+ * exactly one `<p>` of inline text (see lib/cover-letters/html.ts and lib/doc/richtext.ts,
+ * which only ever parse <strong>/<em> inline formatting).
  */
 export function RichParagraphEditor({
   html,

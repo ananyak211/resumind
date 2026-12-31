@@ -1,20 +1,13 @@
 import { NextResponse } from "next/server";
 
+import { DocError } from "@/lib/doc/errors";
+import { checkSize, sniffFileType } from "@/lib/doc/validate";
 import { inngest } from "@/lib/inngest";
 import { createClient } from "@/lib/supabase/server";
 import { ownerPath } from "@/lib/types/storage";
 
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // PRD M1-1
-
 function errorResponse(status: number, code: string, message: string) {
   return NextResponse.json({ error: { code, message } }, { status });
-}
-
-function sourceFormatFromFilename(filename: string): "docx" | "pdf" | null {
-  const extension = filename.toLowerCase().split(".").pop();
-  if (extension === "docx") return "docx";
-  if (extension === "pdf") return "pdf";
-  return null;
 }
 
 /** GET /api/resumes: the user's resumes, most recent first - used by the dashboard's master
@@ -34,9 +27,9 @@ export async function GET() {
 }
 
 /** POST /api/resumes (PRD 16.5, M1-1/M1-2): stores the original untouched, creates the
- * `resumes` row, and hands off the actual parsing to an Inngest job - the real validation
- * (type sniffing, password-protection, page count) happens there, in the document service;
- * this route only does the cheap checks that are wasteful to skip (size, obvious extension). */
+ * `resumes` row, and hands off parsing to an Inngest job. Size and file type (sniffed from the
+ * bytes, never the filename) are checked here so a bad file is rejected immediately; the
+ * slower checks (page count, password, readable text) run in the parse job. */
 export async function POST(request: Request) {
   const supabase = await createClient();
   const {
@@ -47,14 +40,15 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return errorResponse(422, "empty_file", "No file was uploaded.");
-  if (file.size > MAX_UPLOAD_BYTES) {
-    return errorResponse(413, "file_too_large", "This file is larger than 5 MB. Try a smaller copy.");
-  }
-  if (file.size === 0) return errorResponse(422, "empty_file", "This file is empty.");
 
-  const sourceFormat = sourceFormatFromFilename(file.name);
-  if (!sourceFormat) {
-    return errorResponse(422, "unsupported_file_type", "Only DOCX or PDF files are supported.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let sourceFormat: "docx" | "pdf";
+  try {
+    checkSize(bytes);
+    sourceFormat = sniffFileType(bytes);
+  } catch (error) {
+    if (!(error instanceof DocError)) throw error;
+    return errorResponse(error.code === "file_too_large" ? 413 : 422, error.code, error.message);
   }
 
   const { data: resume, error: insertError } = await supabase
@@ -65,8 +59,8 @@ export async function POST(request: Request) {
   if (insertError || !resume) return errorResponse(500, "internal_error", "Could not create the resume.");
 
   const path = ownerPath(user.id, `${resume.id}.${sourceFormat}`);
-  const { error: uploadError } = await supabase.storage.from("originals").upload(path, file, {
-    contentType: file.type || undefined,
+  const { error: uploadError } = await supabase.storage.from("originals").upload(path, bytes, {
+    contentType: sourceFormat === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     upsert: false,
   });
   if (uploadError) {

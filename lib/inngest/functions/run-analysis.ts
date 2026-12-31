@@ -5,7 +5,7 @@ import { NonRetriableError } from "inngest";
 import { runAllChecks } from "@/lib/analysis/checks";
 import { scoreFromIssues } from "@/lib/analysis/score";
 import { SEVERITY_POINTS, type AtsRisks, type IssueCandidate } from "@/lib/analysis/types";
-import { detectAtsRisks } from "@/lib/doc-service";
+import { detectAtsRisks } from "@/lib/doc";
 import { inngest } from "@/lib/inngest";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { ResumeContent } from "@/lib/types/resume-content";
@@ -58,8 +58,7 @@ export const runAnalysisFunction = inngest.createFunction(
       }
       const { data: fileData, error } = await supabase.storage.from("originals").download(resume.original_path);
       if (error || !fileData) return { has_tables: null, has_images: null, has_header_footer_content: null };
-      const result = await detectAtsRisks(fileData, "original.docx");
-      return result;
+      return detectAtsRisks(new Uint8Array(await fileData.arrayBuffer()));
     });
 
     const candidates: IssueCandidate[] = await step.run("run-checks", () => runAllChecks(content, atsRisks));
