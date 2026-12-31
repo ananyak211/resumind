@@ -8,6 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -47,7 +48,6 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Resumind status colours (PRD 3.6) - distinct from shadcn's structural tokens above. */
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -59,78 +59,102 @@
 }
 
 :root {
-  /* PRD 3.6 design tokens */
-  --background: #f8fafc; /* page background */
-  --foreground: #0f172a; /* slate-900 */
+  /* App tokens — PRD 3.6 (31 Dec 2026 revamp) */
+  --background: #f6f4f0;
+  --foreground: #1c1917;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #1c1917;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #4f46e5; /* indigo */
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #be123c; /* rose-700 - same hue as --danger, same AA contrast fix (see above) */
+  --popover-foreground: #1c1917;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #efece6;
+  --secondary-foreground: #1c1917;
+  --muted: #efece6;
+  --muted-foreground: #57534e;
+  --accent: #efece6;
+  --accent-foreground: #1c1917;
+  --destructive: #be123c;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #4f46e5;
-  --radius: 0.75rem; /* 12px cards; --radius-md below derives ~8px inputs */
+  --border: #e7e5e4;
+  --input: #e7e5e4;
+  --ring: #18181b;
+  --radius: 0.625rem; /* 10px app cards */
 
-  /* Status colours beyond shadcn's defaults. PRD 3.6 specifies teal #0D9488 / amber #D97706 /
-   * rose #E11D48, but used as small-badge TEXT (not a solid fill) those only reach ~3.2-3.7:1
-   * against white or a light tint - found by a real axe-core scan (PRD 15 Accessibility:
-   * WCAG 2.2 AA needs 4.5:1), not assumed. One shade darker each (teal/amber/rose 700) keeps
-   * the same hue and clears 4.5:1 with margin even on a tinted badge background; the brand hue
-   * itself is unchanged, only the exact value. */
-  --success: #0f766e; /* teal-700 - "Met" / success states */
+  --success: #0f766e;
   --success-foreground: #ffffff;
-  --warning: #b45309; /* amber-700 - "Partial" */
+  --warning: #b45309;
   --warning-foreground: #ffffff;
-  --danger: #be123c; /* rose-700 - "Missing" */
+  --danger: #be123c;
   --danger-foreground: #ffffff;
-  --diff-insert: #dcfce7; /* inserted-text highlight */
-  --diff-remove: #fee2e2; /* removed-text strikethrough background */
+  --diff-insert: #dcfce7;
+  --diff-remove: #fee2e2;
 
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #4f46e5;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #4f46e5;
+  --sidebar: #fafaf9;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #efece6;
+  --sidebar-accent-foreground: #1c1917;
+  --sidebar-border: #e7e5e4;
+  --sidebar-ring: #18181b;
+}
+
+.marketing {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #fb7185;
+  --destructive-foreground: #09090b;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #fafafa;
+  --success: #2dd4bf;
+  --success-foreground: #042f2e;
+  --warning: #fbbf24;
+  --warning-foreground: #451a03;
+  --danger: #fb7185;
+  --danger-foreground: #4c0519;
+  --diff-insert: #052e1f;
+  --diff-remove: #450a1a;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: #6366f1; /* lighter indigo for AA contrast on a dark surface */
-  --primary-foreground: #0f172a;
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
   --destructive: #fb7185;
-  --destructive-foreground: #0f172a;
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #6366f1;
+  --destructive-foreground: #09090b;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #fafafa;
 
   --success: #2dd4bf;
   --success-foreground: #0f172a;
@@ -146,14 +170,14 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #6366f1;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: #6366f1;
+  --sidebar: #18181b;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #09090b;
+  --sidebar-accent: #27272a;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #fafafa;
 }
 
 @layer base {
@@ -162,12 +186,35 @@
   }
   html {
     @apply font-sans;
-    font-size: 15px; /* PRD 3.6: body 15px */
+    font-size: 15px;
   }
   body {
     @apply bg-background text-foreground;
   }
   .text-small {
-    font-size: 13px; /* PRD 3.6: small 13px */
+    font-size: 13px;
   }
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+}
+
+/* Light paper island for resume preview and product mocks on dark marketing pages. */
+.paper {
+  --background: #ffffff;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --muted: #f5f5f4;
+  --muted-foreground: #57534e;
+  --border: #e7e5e4;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --success: #0f766e;
+  --warning: #b45309;
+  --danger: #be123c;
+  --diff-insert: #dcfce7;
+  --diff-remove: #fee2e2;
+  background: #ffffff;
+  color: #1c1917;
 }

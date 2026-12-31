@@ -10,6 +10,7 @@ import { CoverageRing } from "@/components/tailor/CoverageRing";
 import { RequirementsList } from "@/components/tailor/RequirementsList";
 import { SuggestionCard } from "@/components/tailor/SuggestionCard";
 import { TailoredPreview } from "@/components/tailor/TailoredPreview";
+import { AiWait } from "@/components/ui/ai-wait";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -134,10 +135,10 @@ export function TailorWorkspace({ sessionId }: { sessionId: string }) {
       </p>
     );
   }
-  if (!data) return <p aria-live="polite">Reading the job…</p>;
+  if (!data) return <AiWait>Reading the job…</AiWait>;
 
   if (data.session.status === "pending" || data.session.status === "matching") {
-    return <p aria-live="polite">{data.session.status === "pending" ? "Reading the job…" : "Matching your experience…"}</p>;
+    return <AiWait>{data.session.status === "pending" ? "Reading the job…" : "Matching your experience…"}</AiWait>;
   }
   if (data.session.status === "failed") {
     return (
@@ -151,7 +152,7 @@ export function TailorWorkspace({ sessionId }: { sessionId: string }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">
+          <h2 className="text-lg font-semibold tracking-tight">
             {data.job?.title ?? "Role"} {data.job?.company ? `· ${data.job.company}` : ""}
           </h2>
           <CoverageRing before={matchReport?.coverage_before ?? 0} after={finalizeResult?.coverageAfter ?? matchReport?.coverage_after ?? null} />
@@ -176,7 +177,7 @@ export function TailorWorkspace({ sessionId }: { sessionId: string }) {
       )}
 
       {finalizeResult && (
-        <p className="rounded-md border border-success bg-success/10 p-3 text-sm">
+        <p className="rounded-[10px] border border-success bg-success/10 p-3 text-sm">
           Saved. Coverage went from {finalizeResult.coverageBefore}% to {finalizeResult.coverageAfter}%.{" "}
           <Link href="/versions" className="font-medium underline">
             View in your version library

@@ -73,7 +73,7 @@ export function AuthForm({ mode }: Props) {
 
   if (sent) {
     return (
-      <p role="status" className="text-sm text-muted-foreground">
+      <p role="status" className="rounded-[10px] border border-border bg-muted/40 px-3 py-3 text-sm text-muted-foreground">
         Check your email for a sign-in link.
       </p>
     );

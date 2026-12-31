@@ -88,7 +88,7 @@ export function ResumeEditorForm({ content, onChange }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 rounded-[10px] border border-border bg-card p-4">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Input aria-label="Name" value={content.contact.name} onChange={(e) => updateContact({ name: e.target.value })} />
         <Input aria-label="Email" value={content.contact.email} onChange={(e) => updateContact({ email: e.target.value })} />

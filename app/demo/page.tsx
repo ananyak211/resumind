@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DiffText } from "@/components/tailor/DiffText";
 import { LandingHeader } from "@/components/landing/Header";
 import { RequirementsList } from "@/components/tailor/RequirementsList";
+import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Button } from "@/components/ui/button";
 import type { JobRequirement } from "@/lib/types";
 
@@ -26,22 +27,22 @@ const SAMPLE_MATCHES = [
  */
 export default function DemoPage() {
   return (
-    <>
+    <MarketingShell>
       <LandingHeader />
       <main className="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-12">
         <div className="flex flex-col gap-2 text-center">
-          <h1 className="text-2xl font-semibold">See how tailoring works, with a sample resume</h1>
+          <h1 className="font-display text-4xl sm:text-5xl">See how tailoring works, with a sample resume</h1>
           <p className="text-muted-foreground">This is a fixed example - sign up to tailor your own resume.</p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="paper grid gap-6 rounded-2xl p-5 md:grid-cols-2">
           <div>
             <h2 className="mb-2 text-sm font-semibold">Requirements</h2>
             <RequirementsList requirements={SAMPLE_REQUIREMENTS} matches={SAMPLE_MATCHES} />
           </div>
           <div>
             <h2 className="mb-2 text-sm font-semibold">A suggestion</h2>
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-[10px] border border-border p-4">
               <DiffText original="Ran 14 A/B tests on the checkout flow" proposed="Ran 14 A/B experiments on the checkout flow" />
               <p className="mt-2 text-xs text-muted-foreground">Matches your resume · cites your &ldquo;14 A/B tests&rdquo; bullet</p>
             </div>
@@ -54,6 +55,6 @@ export default function DemoPage() {
           </Button>
         </div>
       </main>
-    </>
+    </MarketingShell>
   );
 }

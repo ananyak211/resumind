@@ -45,7 +45,13 @@ export default function ResumeEditPage() {
       </p>
     );
   }
-  if (!initialContent || !resumeId) return <p aria-live="polite">Loading your resume…</p>;
+  if (!initialContent || !resumeId) {
+    return (
+      <p aria-live="polite" className="text-sm text-muted-foreground">
+        Loading your resume…
+      </p>
+    );
+  }
 
   return <Editor resumeId={resumeId} versionId={versionId} initialContent={initialContent} />;
 }

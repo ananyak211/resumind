@@ -16,9 +16,9 @@ export function Faq() {
   return (
     <Accordion type="single" collapsible className="mx-auto max-w-2xl">
       {FAQ_ITEMS.map((item, i) => (
-        <AccordionItem key={item.q} value={`item-${i}`}>
-          <AccordionTrigger>{item.q}</AccordionTrigger>
-          <AccordionContent>{item.a}</AccordionContent>
+        <AccordionItem key={item.q} value={`item-${i}`} className="border-border">
+          <AccordionTrigger className="text-left text-base">{item.q}</AccordionTrigger>
+          <AccordionContent className="text-muted-foreground">{item.a}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

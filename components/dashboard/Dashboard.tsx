@@ -36,16 +36,16 @@ export function Dashboard() {
   if (!data) {
     return (
       <div className="flex flex-col gap-4">
-        <Skeleton className="h-32 w-full" />
-        <Skeleton className="h-24 w-full" />
-        <Skeleton className="h-24 w-full" />
+        <Skeleton className="h-32 w-full rounded-[10px]" />
+        <Skeleton className="h-24 w-full rounded-[10px]" />
+        <Skeleton className="h-24 w-full rounded-[10px]" />
       </div>
     );
   }
 
   if (!data.resume) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-xl border border-border p-10 text-center">
+      <div className="flex flex-col items-center gap-4 rounded-[10px] border border-border bg-card p-10 text-center">
         <h2 className="text-lg font-semibold">Let&apos;s get your resume in</h2>
         <p className="max-w-sm text-sm text-muted-foreground">
           1. Upload your resume. 2. Review what we found. 3. Tailor it for your first job.
@@ -59,7 +59,7 @@ export function Dashboard() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-border bg-card p-5">
         <div className="flex items-center gap-4">
           {data.score !== null && <ScoreRing score={data.score} />}
           <div>
@@ -84,19 +84,19 @@ export function Dashboard() {
         <Link href="/tailor/new">Tailor for a new job</Link>
       </Button>
 
-      <div>
-        <h3 className="mb-2 text-sm font-semibold">Recent versions</h3>
+      <div className="rounded-[10px] border border-border bg-card p-5">
+        <h3 className="mb-3 text-sm font-semibold">Recent versions</h3>
         {data.recent_versions.length === 0 ? (
           <p className="text-sm text-muted-foreground">No tailored versions yet.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {data.recent_versions.map((v) => (
-              <li key={v.id} className="flex items-center justify-between rounded-md border border-border p-3 text-sm">
+              <li key={v.id} className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm">
                 <span>
                   {v.jobs?.company ?? "—"} · {v.jobs?.title ?? "—"} · {new Date(v.created_at).toLocaleDateString()}
                   {v.coverage_after !== null && ` · ${v.coverage_after}%`}
                 </span>
-                <Link href={`/versions/${v.id}`} className="font-medium text-primary underline">
+                <Link href={`/versions/${v.id}`} className="font-medium underline underline-offset-4">
                   Open
                 </Link>
               </li>
@@ -106,8 +106,8 @@ export function Dashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-border p-4">
-          <h3 className="mb-2 text-sm font-semibold">Applications</h3>
+        <div className="rounded-[10px] border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">Applications</h3>
           <div className="flex flex-wrap gap-2">
             {Object.entries(data.application_counts).map(([status, count]) => (
               <Badge key={status} variant="outline" className="capitalize">
@@ -119,13 +119,13 @@ export function Dashboard() {
           {data.follow_up_count > 0 && (
             <p className="mt-2 text-xs text-warning">{data.follow_up_count} application(s) need a follow-up</p>
           )}
-          <Link href="/tracker" className="mt-2 inline-block text-sm font-medium text-primary underline">
+          <Link href="/tracker" className="mt-3 inline-block text-sm font-medium underline underline-offset-4">
             Open tracker
           </Link>
         </div>
 
-        <div className="rounded-xl border border-border p-4">
-          <h3 className="mb-2 text-sm font-semibold">Upcoming</h3>
+        <div className="rounded-[10px] border border-border bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">Upcoming</h3>
           {data.upcoming_interviews.length === 0 ? (
             <p className="text-sm text-muted-foreground">No interviews in the next 7 days.</p>
           ) : (
@@ -136,7 +136,7 @@ export function Dashboard() {
                     {interview.applications?.jobs?.title ?? "Interview"} —{" "}
                     {interview.scheduled_at ? new Date(interview.scheduled_at).toLocaleString() : "unscheduled"}
                   </span>
-                  <Link href={`/interview-prep/${interview.applications?.id}`} className="font-medium text-primary underline">
+                  <Link href={`/interview-prep/${interview.applications?.id}`} className="font-medium underline underline-offset-4">
                     Prepare
                   </Link>
                 </li>
@@ -146,7 +146,7 @@ export function Dashboard() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+      <div className="rounded-[10px] border border-dashed border-border p-4 text-sm text-muted-foreground">
         Recommended jobs are coming soon (Module 8).
       </div>
     </div>

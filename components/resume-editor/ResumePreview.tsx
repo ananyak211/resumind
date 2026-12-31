@@ -8,7 +8,7 @@ interface Props {
  * state - not what's on disk, what's in the editor right now. */
 export function ResumePreview({ content }: Props) {
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 text-sm">
+    <div className="paper flex flex-col gap-3 rounded-[10px] border border-border p-5 text-sm shadow-sm">
       {content.contact.name && <p className="font-semibold">{content.contact.name}</p>}
       <p className="text-muted-foreground">
         {[content.contact.email, content.contact.phone, content.contact.location, ...content.contact.links]

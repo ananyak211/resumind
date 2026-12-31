@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { IssueCard } from "@/components/analysis/IssueCard";
 import { ScoreRing } from "@/components/analysis/ScoreRing";
+import { AiWait } from "@/components/ui/ai-wait";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -91,17 +92,17 @@ export function AnalysisPage() {
 
   if (running) {
     return (
-      <div className="flex flex-col gap-3" aria-live="polite">
-        <p className="text-sm font-medium">{CHECKLIST[checklistStep]}</p>
-        <Skeleton className="h-20 w-full" />
-        <Skeleton className="h-20 w-full" />
+      <div className="flex flex-col gap-3">
+        <AiWait>{CHECKLIST[checklistStep]}</AiWait>
+        <Skeleton className="h-20 w-full rounded-[10px]" />
+        <Skeleton className="h-20 w-full rounded-[10px]" />
       </div>
     );
   }
 
   if (!hasRun) {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-lg border border-border p-6">
+      <div className="flex flex-col items-start gap-3 rounded-[10px] border border-border bg-card p-6">
         <p className="text-sm text-muted-foreground">See how strong your resume is and what to fix first.</p>
         <Button type="button" onClick={startAnalysis} disabled={!resumeId}>
           Analyse my resume
@@ -114,7 +115,7 @@ export function AnalysisPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between rounded-[10px] border border-border bg-card p-4">
         <div className="flex items-center gap-3">
           <ScoreRing score={score} />
           <p className="text-sm text-muted-foreground">Score out of 100</p>

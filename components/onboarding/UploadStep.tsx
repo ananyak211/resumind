@@ -77,7 +77,7 @@ export function UploadStep({ onParsed }: Props) {
           const file = e.dataTransfer.files[0];
           if (file) void handleFile(file);
         }}
-        className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors ${
+        className={`flex flex-col items-center justify-center gap-3 rounded-[10px] border-2 border-dashed p-10 text-center transition-colors ${
           dragging ? "border-primary bg-primary/5" : "border-border"
         }`}
       >
@@ -90,6 +90,7 @@ export function UploadStep({ onParsed }: Props) {
           ref={inputRef}
           type="file"
           accept=".docx,.pdf"
+          aria-label="Upload resume"
           className="hidden"
           onChange={(e) => {
             const file = e.target.files?.[0];
