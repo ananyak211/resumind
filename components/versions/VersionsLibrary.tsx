@@ -76,28 +76,32 @@ export function VersionsLibrary() {
         )}
       </div>
 
-      {versions === null && <p aria-live="polite">Loading your versions…</p>}
-      {versions?.length === 0 && <p className="text-sm text-muted-foreground">No versions match these filters yet.</p>}
+      {versions === null && <p aria-live="polite" className="text-sm text-muted-foreground">Loading your versions…</p>}
+      {versions?.length === 0 && (
+        <div className="rounded-[10px] border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+          No versions match these filters yet.
+        </div>
+      )}
 
       {versions && versions.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto rounded-[10px] border border-border bg-card">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="text-xs uppercase text-muted-foreground">
+            <thead className="bg-muted/50 text-xs uppercase text-muted-foreground">
               <tr>
-                <th className="py-2 pr-2">Label</th>
+                <th className="px-3 py-2 pr-2">Label</th>
                 <th className="py-2 pr-2">Type</th>
                 <th className="py-2 pr-2">Company</th>
                 <th className="py-2 pr-2">Role</th>
                 <th className="py-2 pr-2">Created</th>
                 <th className="py-2 pr-2">Coverage</th>
-                <th className="py-2 pr-2">Application</th>
+                <th className="px-3 py-2 pr-2">Application</th>
               </tr>
             </thead>
             <tbody>
               {versions.map((version) => (
                 <tr key={version.id} className="border-t border-border">
-                  <td className="py-2 pr-2">
-                    <Link href={`/versions/${version.id}`} className="font-medium underline">
+                  <td className="px-3 py-2.5 pr-2">
+                    <Link href={`/versions/${version.id}`} className="font-medium underline underline-offset-4">
                       {version.label ?? "Untitled"}
                     </Link>
                   </td>

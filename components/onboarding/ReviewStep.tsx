@@ -100,7 +100,13 @@ export function ReviewStep({ resumeId, onConfirmed }: Props) {
       </p>
     );
   }
-  if (!content) return <p aria-live="polite">Reading your resume…</p>;
+  if (!content) {
+    return (
+      <p aria-live="polite" className="text-sm text-muted-foreground">
+        Reading your resume…
+      </p>
+    );
+  }
 
   const warnings = content.review_warnings ?? [];
   const factsByBullet = new Map<string, Fact[]>();
@@ -120,7 +126,7 @@ export function ReviewStep({ resumeId, onConfirmed }: Props) {
             const dateWarning = entryWarnings.some((w) => w.field === "start");
             const orgWarning = entryWarnings.some((w) => w.field === "org");
             return (
-              <div key={entry.id} className="flex flex-col gap-2 rounded-lg border border-border p-3">
+              <div key={entry.id} className="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-3">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <Input
                     aria-label="Title"

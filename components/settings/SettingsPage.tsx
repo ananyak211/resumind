@@ -111,8 +111,8 @@ export function SettingsPage() {
   if (!profile) return <Skeleton className="h-64 w-full" />;
 
   return (
-    <div className="flex max-w-xl flex-col gap-8">
-      <div className="flex flex-col gap-3">
+    <div className="flex max-w-xl flex-col gap-6">
+      <div className="flex flex-col gap-3 rounded-[10px] border border-border bg-card p-5">
         <h3 className="text-sm font-semibold">Profile</h3>
         <Input aria-label="Full name" placeholder="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
         <Input aria-label="Target roles" placeholder="Target roles (up to 3, comma-separated)" value={targetRoles} onChange={(e) => setTargetRoles(e.target.value)} />
@@ -141,14 +141,14 @@ export function SettingsPage() {
         {saved && <p className="text-xs text-success">Saved.</p>}
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-5">
         <h3 className="text-sm font-semibold">Your data</h3>
         <Button type="button" variant="outline" disabled={exporting} onClick={exportData} className="self-start">
           {exporting ? "Preparing…" : "Export all my data"}
         </Button>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-5">
         <h3 className="text-sm font-semibold">Account</h3>
         <Button type="button" variant="outline" onClick={signOut} className="self-start">
           Log out

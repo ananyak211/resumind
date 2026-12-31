@@ -18,7 +18,7 @@ export function TailoredPreview({ content, suggestions }: Props) {
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 text-sm">
+    <div className="paper flex flex-col gap-3 rounded-[10px] border border-border p-5 text-sm shadow-sm">
       {content.contact.name && <p className="font-semibold">{content.contact.name}</p>}
 
       {content.sections

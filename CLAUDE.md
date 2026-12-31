@@ -172,13 +172,15 @@ touches it.
 
 | Token | Value |
 |---|---|
-| Font | Inter; body 15 px, small 13 px, headings 18 / 24 / 32 px, weights 400 / 600 / 700 |
-| Primary colour | Indigo #4F46E5 (hover #4338CA) |
+| Font | Geist for UI; Instrument Serif for marketing headlines. Body 15 px, small 13 px. App headings 18 / 24 / 32 px. Marketing hero 40 / 56 / 72 px |
+| Marketing canvas | Near-black #09090B, off-white text #FAFAFA, muted #A1A1AA, cards #18181B |
+| Marketing CTA | Off-white fill #FAFAFA, near-black label #09090B |
+| App primary | Near-black #18181B (hover #27272A) |
 | Accent | Teal #0D9488 for success states and "Met" |
 | Warning / Partial | Amber #D97706 |
 | Danger / Missing | Rose #E11D48 |
-| Neutrals | Slate scale; page background #F8FAFC, cards #FFFFFF, borders #E2E8F0 |
-| Radius | 12 px cards, 8 px inputs, full pill for buttons and chips |
+| Neutrals | Warm stone: page background #F6F4F0, cards #FFFFFF, borders #E7E5E4 |
+| Radius | 10 px app cards, 8 px inputs, full pill for buttons and chips |
 | Spacing | 4 px base scale |
 | Diff colours | Inserted text: green highlight #DCFCE7; removed text: red strikethrough #FEE2E2 |
 | Components | shadcn/ui: Button, Card, Badge, Tabs, Dialog, Sheet, Tooltip, Toast, Progress, Table, Textarea, Select, Accordion, Skeleton |

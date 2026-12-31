@@ -98,7 +98,7 @@ export function IssueCard({ issue, onChanged }: { issue: AnalysisIssue; onChange
   }
 
   return (
-    <div className={`flex flex-col gap-2 rounded-lg border p-4 ${decided ? "opacity-70" : "border-border"}`}>
+    <div className={`flex flex-col gap-2 rounded-[10px] border bg-card p-4 ${decided ? "opacity-70" : "border-border"}`}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="outline" className={SEVERITY_CLASS[issue.severity]}>
           {issue.severity} · −{points}

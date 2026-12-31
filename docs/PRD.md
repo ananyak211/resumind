@@ -158,15 +158,19 @@ Empty state: a card that explains the three steps with "Upload resume".
 
 ### 3.6 Design system
 
+Updated 31 Dec 2026 for the SaaS visual revamp. Product rules (truth, fidelity, approval) are unchanged.
+
 | Token | Value |
 |---|---|
-| Font | Inter; body 15 px, small 13 px, headings 18 / 24 / 32 px, weights 400 / 600 / 700 |
-| Primary colour | Indigo #4F46E5 (hover #4338CA) |
-| Accent | Teal #0D9488 for success states and "Met" |
-| Warning / Partial | Amber #D97706 |
-| Danger / Missing | Rose #E11D48 |
-| Neutrals | Slate scale; page background #F8FAFC, cards #FFFFFF, borders #E2E8F0 |
-| Radius | 12 px cards, 8 px inputs, full pill for buttons and chips |
+| Font | Geist for UI; Instrument Serif for marketing headlines. Body 15 px, small 13 px. App headings 18 / 24 / 32 px. Marketing hero 40 / 56 / 72 px. Weights 400 / 600 / 700 |
+| Marketing canvas | Near-black #09090B, off-white text #FAFAFA, muted #A1A1AA, cards #18181B, borders rgba(255,255,255,0.10) |
+| Marketing CTA | Off-white fill #FAFAFA, near-black label #09090B |
+| App primary | Near-black #18181B (hover #27272A); used for buttons, focus rings, and active nav |
+| Accent | Teal #0D9488 for success states and "Met" (badge text uses teal-700 #0F766E for WCAG AA) |
+| Warning / Partial | Amber #D97706 (badge text amber-700 #B45309) |
+| Danger / Missing | Rose #E11D48 (badge text rose-700 #BE123C) |
+| App neutrals | Warm stone: page background #F6F4F0, cards #FFFFFF, borders #E7E5E4, muted text #57534E |
+| Radius | 10 px app cards, 8 px inputs, full pill for buttons and chips |
 | Spacing | 4 px base scale |
 | Diff colours | Inserted text: green highlight #DCFCE7; removed text: red strikethrough #FEE2E2 |
 | Components | shadcn/ui: Button, Card, Badge, Tabs, Dialog, Sheet, Tooltip, Toast, Progress, Table, Textarea, Select, Accordion, Skeleton |

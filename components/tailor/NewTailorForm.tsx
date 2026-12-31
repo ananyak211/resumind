@@ -111,9 +111,7 @@ export function NewTailorForm() {
   if (existingJobId) {
     return (
       <div className="flex flex-col gap-3">
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-          {status === "error" ? "" : "Matching your experience…"}
-        </p>
+        {status !== "error" && <p aria-live="polite" className="text-sm text-muted-foreground">Matching your experience…</p>}
         {error && (
           <p role="alert" className="text-sm text-danger">
             {error}
@@ -124,7 +122,7 @@ export function NewTailorForm() {
   }
 
   return (
-    <div className="flex max-w-2xl flex-col gap-4">
+    <div className="flex max-w-2xl flex-col gap-4 rounded-[10px] border border-border bg-card p-5">
       <div className="flex flex-col gap-1.5">
         <label htmlFor="jd-text" className="text-sm font-medium">
           Job description
