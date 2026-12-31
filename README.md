@@ -65,6 +65,7 @@ flowchart TB
         Routes["/app routes + API handlers"]
         Validator["lib/validator — V1-V11 rules"]
         LLMAdapter["lib/llm — the only module that calls the model provider"]
+        Doc["lib/doc — DOCX/PDF parsing, in-place DOCX export, PDF via headless Chromium"]
     end
 
     subgraph Jobs["Inngest"]
@@ -76,7 +77,6 @@ flowchart TB
         Reminders["send-reminder-emails"]
     end
 
-    DocService[["Python 3.12 FastAPI doc service — Railway/Fly\npython-docx · PyMuPDF · LibreOffice headless"]]
     Supabase[("Supabase\nPostgres + pgvector, Auth, Storage, RLS")]
     LLM[["LLM provider via OpenRouter\n(openai SDK, lib/llm/client.ts)"]]
     JobsAPI[["Job-listing API (JSearch)"]]
@@ -86,11 +86,11 @@ flowchart TB
     Routes --> Validator
     Routes --> LLMAdapter --> LLM
     Routes --> Supabase
-    Routes -- "parse / export" --> DocService
+    Routes -- "upload / export" --> Doc
     Routes -- "event" --> Jobs
     Jobs --> LLMAdapter
     Jobs --> Supabase
-    Jobs --> DocService
+    Jobs --> Doc
     Jobs --> JobsAPI
     Jobs --> Resend
 ```
@@ -119,8 +119,8 @@ sequenceDiagram
     W-->>U: Only suggestions with validation.status = "pass"
     U->>W: Accept / edit / reject each one
     W->>W: Finalize — new immutable resume_version
-    W->>DocService: Export (DOCX edited in place, or PDF)
-    DocService-->>U: Signed download URL
+    W->>W: Export via lib/doc (DOCX edited in place, or PDF)
+    W-->>U: Signed download URL
 ```
 
 ## Tech stack
@@ -128,7 +128,7 @@ sequenceDiagram
 | Layer | Choice |
 |---|---|
 | Web app and API | Next.js 15 (App Router), TypeScript strict, Tailwind CSS, shadcn/ui, React Hook Form + Zod, TanStack Query |
-| Document service | Python 3.12 FastAPI (`services/doc`): python-docx, PyMuPDF, LibreOffice headless |
+| Documents | `lib/doc`, in the same Next.js app: JSZip + xmldom (DOCX read and in-place edit), pdfjs (PDF text), headless Chromium via Playwright + `@sparticuz/chromium` (DOCX → PDF and page counts), bundled width-matched fonts for Calibri/Cambria/Arial/Times/Georgia |
 | Database, auth, storage | Supabase: Postgres + pgvector, Auth (magic link), Storage (private buckets), row-level security |
 | Background jobs | Inngest: parse, analyse, tailor, export, recommendations refresh, reminders |
 | AI | One LLM provider behind `lib/llm` (OpenRouter via the `openai` SDK), JSON-schema structured outputs, embeddings from the same provider |
@@ -136,7 +136,7 @@ sequenceDiagram
 | Email | Resend |
 | Analytics / errors | PostHog, Sentry |
 | Charts | Recharts (Module 11) |
-| Hosting | Vercel (web), Railway or Fly.io (document service) |
+| Hosting | Vercel (everything, including document parsing and PDF rendering) |
 
 ## Repo layout
 
@@ -146,11 +146,11 @@ sequenceDiagram
 /lib
   /types              Zod schemas mirroring the data model — every API input/output
   /llm                 The LLM adapter (lib/llm/client.ts) — the only module calling the model provider
+  /doc                 Document parsing, DOCX export and PDF rendering (fonts and base template in /doc/assets)
   /validator           Rules V1-V11 (PRD 17.3), pure functions, independently unit-tested
   /inngest/functions   Background jobs
   /supabase            Server/browser Supabase clients, typed query helpers
 /prompts             One prompt file per name, versioned (e.g. rewrite@v1.md)
-/services/doc         Python FastAPI document service (parsing, export, PDF conversion)
 /supabase/migrations  SQL migrations, one per table/feature, RLS policy alongside its table
 /tests
   /golden              Hand-labelled prompt evaluation set (see below)
@@ -160,11 +160,12 @@ docs/PRD.md          Source of truth for every requirement
 
 ## Setup
 
-Requires Node 20+, Python 3.12, a Supabase project, and an OpenRouter (or compatible) API key.
+Requires Node 20+, a Supabase project, and an OpenRouter (or compatible) API key.
 
 ```bash
 git clone <this repo> && cd resume-career-assistant
 npm install
+npx playwright install chromium    # local Chromium for PDF export and page counts
 cp .env.local.example .env.local   # fill in every var below
 ```
 
@@ -186,21 +187,12 @@ Environment variables (`.env.local`, see `.env.local.example` for the full annot
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser + server Supabase clients |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only admin client (`lib/supabase/admin.ts`) - bypasses RLS, never exposed to the browser |
 | `LLM_API_KEY`, `LLM_MODEL_REWRITE`, `LLM_MODEL_JUDGE`, `EMBEDDING_MODEL` | `lib/llm/client.ts` |
-| `DOC_SERVICE_URL` | Calls into `services/doc` |
 | `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY` | Background jobs (Inngest Cloud; omit both for local dev mode) |
 | `JOBS_API_KEY` | Module 8 job search |
 | `RESEND_API_KEY`, `RESEND_FROM_ADDRESS` | Magic links, reminder emails |
 | `SENTRY_DSN`, `POSTHOG_KEY` | Error tracking, analytics - each is a no-op with no key set |
 
-Run the document service (from `services/doc`):
-
-```bash
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install uv && uv pip install --system -e ".[dev]"
-uvicorn app.main:app --reload --port 8001
-```
-
-Run the web app, in another shell, from the repo root:
+Run the web app:
 
 ```bash
 npm run dev
@@ -220,13 +212,13 @@ Open `http://localhost:3000`.
 ```bash
 npm run lint           # ESLint
 npx tsc --noEmit       # TypeScript strict mode
-npm test               # Vitest - unit tests (validator, llm adapter, insights, etc.)
+npm test               # Vitest - unit tests (validator, llm adapter, lib/doc, insights, etc.)
 npm run test:e2e       # Playwright end-to-end (tests/e2e)
 npm run build          # Production build
-
-# Document service, from services/doc with its venv active
-pytest
 ```
+
+The `lib/doc` PDF tests use the local Chromium from `npx playwright install chromium`; they're
+skipped if it isn't installed. Set `CHROMIUM_EXECUTABLE_PATH` to use a different Chrome.
 
 ## Prompt evaluation
 
@@ -244,8 +236,8 @@ the case set.
 
 ## Deployment
 
-See [`DEPLOY.md`](DEPLOY.md) for exact steps: Vercel (web), Railway or Fly.io (document
-service), a production Supabase project, and Inngest production keys.
+See [`DEPLOY.md`](DEPLOY.md) for exact steps: a production Supabase project, Vercel, and
+Inngest production keys.
 
 ## Non-negotiable rules
 

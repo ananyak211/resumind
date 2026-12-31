@@ -1,11 +1,11 @@
 # Deploying Resumind
 
-Four pieces, deployed in this order (each depends on the one before it):
+Three pieces, deployed in this order (each depends on the one before it):
 
 1. Supabase production project (database, auth, storage)
-2. Document service (Railway or Fly.io)
-3. Next.js app (Vercel)
-4. Inngest production sync
+2. Next.js app (Vercel) - this includes document parsing and PDF rendering (`lib/doc`); there
+   is no separate document service to deploy
+3. Inngest production sync
 
 ## 1. Supabase production project
 
@@ -25,7 +25,7 @@ Four pieces, deployed in this order (each depends on the one before it):
    `authenticated`/`service_role` table access, which Supabase normally auto-provisions when
    you create tables through its own tooling; applying migrations via raw `psql` skips that
    auto-provisioning, so this grants migration is **not optional**. `0018_storage_buckets.sql`
-   creates the three private storage buckets (`originals`, `versions`, `exports`).
+   creates the four private storage buckets (`originals`, `versions`, `exports`, `cover-letters`).
 3. Settings → API: copy the Project URL, the `anon`/publishable key, and the
    `service_role`/secret key. These become `NEXT_PUBLIC_SUPABASE_URL`,
    `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
@@ -39,44 +39,7 @@ Four pieces, deployed in this order (each depends on the one before it):
 5. Never commit or log the database password or the `service_role` key. Rotate the
    `service_role` key in the dashboard if it's ever pasted somewhere outside an env var store.
 
-## 2. Document service (Railway or Fly.io)
-
-`services/doc` already has a working `Dockerfile` (Python 3.12 + LibreOffice headless). It
-takes no environment variables of its own - it's a stateless parsing/conversion service the
-Next.js app's Inngest functions call into.
-
-### Option A: Railway
-
-```bash
-cd services/doc
-railway init                 # or: railway link, if the project already exists
-railway up                   # builds the Dockerfile and deploys
-railway domain               # generates a public *.up.railway.app URL - copy it
-```
-
-Railway builds straight from the `Dockerfile` with no extra config. Confirm it's up:
-
-```bash
-curl https://<your-service>.up.railway.app/health   # -> {"status": "ok"}
-```
-
-### Option B: Fly.io
-
-```bash
-cd services/doc
-fly launch --no-deploy        # generates fly.toml; choose a region, decline a Postgres add-on
-fly deploy
-fly status                    # -> the https://<app>.fly.dev URL
-```
-
-Either way, the result is one URL - this becomes `DOC_SERVICE_URL` in the Next.js app's
-environment (step 3). Health-check it before moving on:
-
-```bash
-curl https://<your-doc-service-url>/health
-```
-
-## 3. Next.js app (Vercel)
+## 2. Next.js app (Vercel)
 
 ```bash
 npx vercel login              # interactive - opens a browser/email link
@@ -95,8 +58,7 @@ or `vercel env add <NAME>` per variable) for the **Production** environment:
 | `LLM_MODEL_REWRITE` | e.g. `openai/gpt-4o-mini` |
 | `LLM_MODEL_JUDGE` | e.g. `openai/gpt-4o-mini` |
 | `EMBEDDING_MODEL` | e.g. `openai/text-embedding-3-small` |
-| `DOC_SERVICE_URL` | the Railway/Fly URL from step 2 |
-| `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY` | from the Inngest dashboard (step 4) - add these *after* creating the production Inngest app, or leave unset and redeploy once you have them |
+| `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY` | from the Inngest dashboard (step 3) - add these *after* creating the production Inngest app, or leave unset and redeploy once you have them |
 | `JOBS_API_KEY` | your JSearch/RapidAPI key |
 | `RESEND_API_KEY`, `RESEND_FROM_ADDRESS` | Resend production key; the from-address's domain must be verified in Resend |
 | `SENTRY_DSN` | optional - omit to disable error reporting |
@@ -112,12 +74,24 @@ Then, in Supabase's Auth → URL Configuration (step 1.4), add the resulting
 `https://<project>.vercel.app` domain (and any custom domain you attach) to both Site URL and
 Redirect URLs if you haven't already.
 
-## 4. Inngest production sync
+### What makes PDF rendering work on Vercel
+
+- `next.config.ts` keeps `@sparticuz/chromium`, `playwright-core` and `pdfjs-dist` out of the
+  bundle (`serverExternalPackages`) and ships the Chromium binary, the pdfjs worker and
+  `lib/doc/assets` (base template and fonts) with the document routes
+  (`outputFileTracingIncludes`).
+- The upload, export and Inngest routes set `maxDuration = 60`. The first PDF after a cold
+  start takes a few seconds while Chromium unpacks; later ones reuse the running browser.
+- Functions that include Chromium are about 95 MB, under Vercel's 250 MB limit. No extra
+  environment variables are needed: `lib/doc/pdf.ts` uses the bundled Chromium whenever
+  `VERCEL` is set.
+
+## 3. Inngest production sync
 
 1. Create a production app in the [Inngest dashboard](https://app.inngest.com) (or use an
    existing one). Copy its **Event Key** and **Signing Key**.
 2. Add `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY` to the Vercel project's environment
-   variables (if you didn't already in step 3) and redeploy: `npx vercel --prod`.
+   variables (if you didn't already in step 2) and redeploy: `npx vercel --prod`.
 3. In the Inngest dashboard, under the app's settings, **sync** it by pointing at your
    deployed app's Inngest endpoint: `https://<your-domain>/api/inngest`. Inngest discovers
    every registered function (`parse-resume`, `analyze-job`, `run-tailor-session`,
@@ -130,8 +104,9 @@ Redirect URLs if you haven't already.
 - [ ] `curl https://<your-domain>/api/inngest` returns Inngest's introspection JSON (confirms
       the route is live and the signing key is valid).
 - [ ] Sign up with a real email and confirm the magic link arrives and logs you in.
-- [ ] Upload a resume and confirm it reaches "parsed" (exercises the Next.js app → Inngest →
-      document service round trip end to end).
+- [ ] Upload a resume and confirm it reaches "parsed" (exercises upload → Inngest → `lib/doc`
+      parsing end to end, including the Chromium page-count check for a DOCX).
+- [ ] Export a version as PDF and open it (proves Chromium runs in the deployed functions).
 - [ ] Tailor one JD and confirm suggestions appear (exercises the LLM adapter and validator).
 - [ ] Check Supabase's `usage_events` table has rows after that tailoring session.
 - [ ] If Sentry is configured, trigger a test error and confirm it appears in the Sentry
@@ -143,4 +118,4 @@ Any of these can be rotated independently without redeploying the others, by upd
 single affected env var and redeploying only the Next.js app (`npx vercel --prod`):
 `SUPABASE_SERVICE_ROLE_KEY` (Supabase dashboard → Settings → API → regenerate, then update
 Vercel), `LLM_API_KEY`, `JOBS_API_KEY`, `RESEND_API_KEY`. Rotating `INNGEST_SIGNING_KEY`
-additionally requires re-syncing the app in the Inngest dashboard (step 4.3).
+additionally requires re-syncing the app in the Inngest dashboard (step 3.3).

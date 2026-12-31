@@ -63,14 +63,14 @@ Module 4 is the core and ships first with everything it depends on (full detail:
 | Layer | Choice |
 |---|---|
 | Web app and API | Next.js 15 (App Router), TypeScript, Tailwind CSS, shadcn/ui, React Hook Form + Zod, TanStack Query |
-| Document service | Python 3.12 FastAPI service: python-docx (DOCX read/write), PyMuPDF (PDF text), LibreOffice headless (DOCX → PDF) |
+| Documents | `lib/doc` inside the Next.js app: JSZip + xmldom (DOCX read and in-place edit), pdfjs (PDF text), headless Chromium via Playwright + `@sparticuz/chromium` (DOCX → PDF, page counts) |
 | Database, auth, storage | Supabase: Postgres with pgvector, Auth (magic link + Google), Storage (private buckets), row-level security |
 | Background jobs | Inngest (parse, analyse, tailor, export, recommendations refresh, reminders) |
 | AI | One LLM provider with JSON-schema structured outputs behind an `llm` adapter; embeddings from the same provider |
 | Jobs data | A job-listing API (JSearch, Adzuna or Jooble) for Module 8 |
 | Email | Resend (magic links, reminders, digests) |
 | Analytics and errors | PostHog, Sentry; Langfuse for prompt traces |
-| Hosting | Vercel (web); Railway or Fly.io (document service container) |
+| Hosting | Vercel (everything; no separate document service) |
 
 ## Routes (PRD §16.2)
 
@@ -197,8 +197,8 @@ touches it.
   /llm                    The LLM adapter — the only place that calls the model provider; prompt loader reads /prompts/*.md
   /supabase               Supabase client setup (server + browser), typed query helpers
   /validator              Rules V1–V11 (PRD §17.3) as pure functions, independently unit-tested, no network calls
+  /doc                    DOCX/PDF parsing, DOCX in-place export, PDF rendering; base template and fonts in /doc/assets
 /prompts                 P1–P6 and every other prompt, one file per name, versioned header (e.g. `rewrite@v1`)
-/services/doc             Python 3.12 FastAPI document service: parsing (DOCX/PDF), DOCX export, PDF conversion, anchors
 /supabase/migrations      SQL migrations, one per table/feature, RLS policy alongside its table
 /tests                    Cross-cutting tests (end-to-end, fidelity round-trip); unit tests stay beside their source
 ```
@@ -209,8 +209,7 @@ touches it.
 - Every API input and output is a Zod schema; route handlers / server actions parse with Zod
   before touching business logic — never trust a request body's shape.
 - Prefer Next.js server actions for mutations; use route handlers where a stable REST contract
-  is needed (the `/api/*` table above) or where another service calls in (e.g. Inngest, the
-  Python doc service).
+  is needed (the `/api/*` table above) or where another service calls in (e.g. Inngest).
 - Forms use React Hook Form with a Zod resolver; no uncontrolled ad hoc form state.
 - Server state (anything from Supabase or `/api/*`) goes through TanStack Query — no manual
   `useEffect` fetch-and-setState for data the server owns.

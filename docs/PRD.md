@@ -527,14 +527,14 @@ flowchart TD
 | Layer | Choice |
 |---|---|
 | Web app and API | Next.js 15 (App Router), TypeScript, Tailwind CSS, shadcn/ui, React Hook Form + Zod, TanStack Query |
-| Document service | Python 3.12 FastAPI service: python-docx (DOCX read/write), PyMuPDF (PDF text), LibreOffice headless (DOCX → PDF) |
+| Documents | Inside the Next.js app (`lib/doc`): DOCX read and in-place edit (JSZip + XML DOM), PDF text (pdfjs), DOCX → PDF and page counts (headless Chromium) |
 | Database, auth, storage | Supabase: Postgres with pgvector, Auth (magic link + Google), Storage (private buckets), row-level security |
 | Background jobs | Inngest (parse, analyse, tailor, export, recommendations refresh, reminders) |
 | AI | One LLM provider with JSON-schema structured outputs behind an `llm` adapter; embeddings from the same provider |
 | Jobs data | A job-listing API (JSearch, Adzuna or Jooble) for Module 8 |
 | Email | Resend (magic links, reminders, digests) |
 | Analytics and errors | PostHog, Sentry; Langfuse for prompt traces |
-| Hosting | Vercel (web); Railway or Fly.io (document service container) |
+| Hosting | Vercel (web app, API, document parsing and PDF rendering) |
 
 ```
 flowchart LR
@@ -542,7 +542,7 @@ flowchart LR
   API --> DB[("Supabase Postgres + pgvector")]
   API --> ST[("Supabase Storage")]
   API --> Q["Inngest jobs"]
-  Q --> DOC["Python document service"]
+  Q --> DOC["Document module (lib/doc)"]
   Q --> AI["AI orchestrator + validator"]
   AI --> LLM[["LLM API"]]
   DOC --> ST
@@ -829,7 +829,7 @@ USER
 |---|---|---|
 | Unit | Validator rules, verb tiers, number and entity extraction, diff, anchors, coverage maths | Vitest, pytest |
 | Prompt evals | P1–P6 on the golden set | promptfoo or Langfuse datasets |
-| Fidelity | Round-trip DOCX; render to PDF; compare page images | LibreOffice, pdf2image, image diff |
+| Fidelity | Round-trip DOCX; render to PDF; compare page counts and page images | Headless Chromium, image diff |
 | End-to-end | Upload → JD → accept → save → export → tracker | Playwright |
 | Security | RLS policies per table; signed URL expiry; prompt-injection JDs | Supabase tests, curated adversarial set |
 | Accessibility | Keyboard flows, contrast, labels | axe |
@@ -848,5 +848,5 @@ Use this section as the brief when building Resumind with an AI coding assistant
 8. **Every async action needs loading, empty and error states** as listed per module.
 9. **Log every model call** to `usage_events` with prompt version, tokens, cost and latency.
 10. **Seed data:** create one sample resume (DOCX) and three sample JDs for demo mode and tests.
-11. **Environment variables:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `LLM_API_KEY`, `LLM_MODEL_REWRITE`, `LLM_MODEL_JUDGE`, `EMBEDDING_MODEL`, `DOC_SERVICE_URL`, `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY`, `JOBS_API_KEY`, `RESEND_API_KEY`, `SENTRY_DSN`, `POSTHOG_KEY`.
+11. **Environment variables:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `LLM_API_KEY`, `LLM_MODEL_REWRITE`, `LLM_MODEL_JUDGE`, `EMBEDDING_MODEL`, `INNGEST_EVENT_KEY`, `INNGEST_SIGNING_KEY`, `JOBS_API_KEY`, `RESEND_API_KEY`, `SENTRY_DSN`, `POSTHOG_KEY`.
 12. **Definition of done for each requirement:** its acceptance criteria pass in an automated test, and the screen works at 360 px and 1440 px widths.
