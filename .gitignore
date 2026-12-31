@@ -1,13 +1,4 @@
-samples/
-evals/reports/
-.env
-.env.local
 node_modules/
-__pycache__/
-.venv/
-*.egg-info/
-.pytest_cache/
-.data/
 
 # Next.js (root app, see CLAUDE.md)
 /.next/
@@ -20,3 +11,4 @@ __pycache__/
 *.pem
 npm-debug.log*
 .env*
+!.env.local.example

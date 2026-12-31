@@ -18,12 +18,6 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
-      // Pre-existing sibling projects (see CLAUDE.md) - not part of this app's lint scope.
-      "frontend/**",
-      "backend/**",
-      "services/**",
-      "evals/**",
-      "samples/**",
     ],
   },
 ];
