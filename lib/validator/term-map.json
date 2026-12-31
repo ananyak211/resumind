@@ -1,0 +1,12 @@
+{
+  "A/B tests": ["A/B experiments", "A/B testing"],
+  "A/B experiments": ["A/B tests", "A/B testing"],
+  "customer interviews": ["user research"],
+  "user research": ["customer interviews"],
+  "PRD": ["PRDs"],
+  "PRDs": ["PRD"],
+  "BRD": ["BRDs"],
+  "BRDs": ["BRD"],
+  "KPI": ["KPIs", "key performance indicator"],
+  "KPIs": ["KPI", "key performance indicators"]
+}
