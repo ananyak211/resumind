@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BarChart3, Briefcase, FileText, Layers, MessageCircle, Sparkles, Target, Timer, TrendingUp } from "lucide-react";
+
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-metadata";
 
 import { Faq } from "@/components/landing/Faq";
 import { LandingHeader } from "@/components/landing/Header";
@@ -8,6 +11,11 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { MarketingFooter } from "@/components/marketing/Footer";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+};
 
 const PROBLEMS = [
   {

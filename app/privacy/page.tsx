@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
+
 import { LandingHeader } from "@/components/landing/Header";
+import { pageMetadata } from "@/lib/site-metadata";
 import { MarketingFooter } from "@/components/marketing/Footer";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
+
+export const metadata: Metadata = pageMetadata(
+  "Privacy",
+  "Your files stay yours. Contact details are stripped before any text reaches a model.",
+);
 
 export default function PrivacyPage() {
   return (
