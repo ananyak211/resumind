@@ -65,7 +65,7 @@ export function TargetsStep({ onDone }: Props) {
           id="experience-level"
           value={experienceLevel}
           onChange={(e) => setExperienceLevel(e.target.value as (typeof EXPERIENCE_LEVELS)[number])}
-          className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+          className="h-9 rounded-lg border border-input bg-background px-3 py-2 text-sm"
         >
           {EXPERIENCE_LEVELS.map((level) => (
             <option key={level} value={level}>

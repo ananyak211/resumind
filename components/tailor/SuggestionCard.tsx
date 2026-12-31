@@ -31,7 +31,7 @@ export function SuggestionCard({ suggestion, onAccept, onReject, onEdit, onUndo,
 
   return (
     <div
-      className={`flex flex-col gap-3 rounded-lg border p-4 ${focused ? "border-primary ring-1 ring-primary" : "border-border"} ${decided ? "opacity-70" : ""}`}
+      className={`flex flex-col gap-3 rounded-[10px] border bg-card p-4 ${focused ? "border-primary ring-1 ring-primary" : "border-border"} ${decided ? "opacity-70" : ""}`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">

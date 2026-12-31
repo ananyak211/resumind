@@ -88,7 +88,13 @@ export function VersionDetail({ versionId }: { versionId: string }) {
       </p>
     );
   }
-  if (!data) return <p aria-live="polite">Loading…</p>;
+  if (!data) {
+    return (
+      <p aria-live="polite" className="text-sm text-muted-foreground">
+        Loading…
+      </p>
+    );
+  }
 
   const { version, job, diff, suggestions, cover_letter, application } = data;
 
@@ -108,7 +114,7 @@ export function VersionDetail({ versionId }: { versionId: string }) {
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-semibold">{version.label ?? "Untitled version"}</h2>
+              <h2 className="font-display text-lg tracking-tight">{version.label ?? "Untitled version"}</h2>
               <Badge variant="outline" className="capitalize">
                 {version.kind}
               </Badge>

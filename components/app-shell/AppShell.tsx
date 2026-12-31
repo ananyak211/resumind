@@ -19,11 +19,11 @@ export function AppShell({ children, userEmail, usage }: Props) {
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-background">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title={titleForPath(pathname)} usage={usage} userEmail={userEmail} />
-        <main className="flex-1 overflow-x-hidden px-4 py-6 pb-20 md:px-6 md:pb-6">{children}</main>
+        <main className="flex-1 overflow-x-hidden px-4 py-6 pb-20 md:px-8 md:pb-8">{children}</main>
       </div>
       <MobileTabBar />
     </div>

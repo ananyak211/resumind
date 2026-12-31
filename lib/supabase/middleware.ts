@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
 // Routes anyone can reach without a session. Everything else requires one (PF-1/PF-4).
-const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth/callback"];
+const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth/callback", "/demo", "/privacy", "/terms"];
 
 function isPublic(pathname: string): boolean {
   return (
