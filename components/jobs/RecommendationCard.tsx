@@ -44,10 +44,10 @@ export function RecommendationCard({ job, onChanged }: { job: Job & { saved: boo
   if (dismissed) return null;
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-border p-4">
+    <div className="flex flex-col gap-2 rounded-[10px] border border-border bg-white p-5">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <Link href={`/jobs/${job.id}`} className="font-medium underline">
+          <Link href={`/jobs/${job.id}`} className="font-display text-lg underline-offset-4 hover:underline">
             {job.title ?? "Untitled role"}
           </Link>
           <p className="text-sm text-muted-foreground">

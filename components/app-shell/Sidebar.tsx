@@ -15,13 +15,13 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "hidden shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] md:flex",
+        "hidden shrink-0 flex-col border-r border-sidebar-border bg-white transition-[width] md:flex",
         collapsed ? "w-16" : "w-60",
       )}
     >
-      <div className="font-display flex h-14 items-center px-4 text-base tracking-tight">
+      <Link href="/dashboard" className="font-display flex h-14 items-center px-4 text-base tracking-tight">
         {collapsed ? "R" : "Resumind"}
-      </div>
+      </Link>
       <nav className="flex flex-1 flex-col gap-0.5 px-2">
         {SIDEBAR_NAV.map((item) => {
           const active = pathname.startsWith(item.href);

@@ -45,9 +45,9 @@ export function Dashboard() {
 
   if (!data.resume) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-[10px] border border-border bg-card p-10 text-center">
-        <h2 className="font-display text-lg">Let&apos;s get your resume in</h2>
-        <p className="max-w-sm text-sm text-muted-foreground">
+      <div className="flex flex-col items-start gap-4 rounded-[10px] bg-[#0B1F3A] p-8 text-white sm:p-10">
+        <h2 className="font-display text-3xl">Let&apos;s get your resume in</h2>
+        <p className="font-italic max-w-md text-lg text-white/75">
           1. Upload your resume. 2. Review what we found. 3. Tailor it for your first job.
         </p>
         <Button asChild>
@@ -59,12 +59,12 @@ export function Dashboard() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-border bg-card p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-border bg-white p-5">
         <div className="flex items-center gap-4">
           {data.score !== null && <ScoreRing score={data.score} />}
           <div>
-            <p className="font-medium">{data.resume.title}</p>
-            <p className="text-xs text-muted-foreground">Updated {new Date(data.resume.created_at).toLocaleDateString()}</p>
+            <p className="font-display text-xl">{data.resume.title}</p>
+            <p className="font-italic text-sm text-muted-foreground">Updated {new Date(data.resume.created_at).toLocaleDateString()}</p>
           </div>
         </div>
         <div className="flex gap-2">
@@ -80,12 +80,18 @@ export function Dashboard() {
         </div>
       </div>
 
-      <Button asChild size="lg" className="self-start">
-        <Link href="/tailor/new">Tailor for a new job</Link>
-      </Button>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] bg-[#0B1F3A] p-5 text-white">
+        <div>
+          <p className="font-display text-2xl">Tailor for a new job</p>
+          <p className="font-italic mt-1 text-sm text-white/75">Paste a job description and review suggestions before anything changes.</p>
+        </div>
+        <Button asChild size="lg">
+          <Link href="/tailor/new">Tailor for a new job</Link>
+        </Button>
+      </div>
 
-      <div className="rounded-[10px] border border-border bg-card p-5">
-        <h3 className="mb-3 text-sm font-semibold">Recent versions</h3>
+      <div className="rounded-[10px] border border-border bg-white p-5">
+        <h3 className="font-display mb-3 text-xl">Recent versions</h3>
         {data.recent_versions.length === 0 ? (
           <p className="text-sm text-muted-foreground">No tailored versions yet.</p>
         ) : (
@@ -106,8 +112,8 @@ export function Dashboard() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[10px] border border-border bg-card p-5">
-          <h3 className="mb-3 text-sm font-semibold">Applications</h3>
+        <div className="rounded-[10px] border border-border bg-white p-5">
+          <h3 className="font-display mb-3 text-xl">Applications</h3>
           <div className="flex flex-wrap gap-2">
             {Object.entries(data.application_counts).map(([status, count]) => (
               <Badge key={status} variant="outline" className="capitalize">
@@ -124,8 +130,8 @@ export function Dashboard() {
           </Link>
         </div>
 
-        <div className="rounded-[10px] border border-border bg-card p-5">
-          <h3 className="mb-3 text-sm font-semibold">Upcoming</h3>
+        <div className="rounded-[10px] border border-border bg-white p-5">
+          <h3 className="font-display mb-3 text-xl">Upcoming</h3>
           {data.upcoming_interviews.length === 0 ? (
             <p className="text-sm text-muted-foreground">No interviews in the next 7 days.</p>
           ) : (
@@ -146,7 +152,7 @@ export function Dashboard() {
         </div>
       </div>
 
-      <div className="rounded-[10px] border border-dashed border-border p-4 text-sm text-muted-foreground">
+      <div className="rounded-[10px] border border-dashed border-border bg-white p-4 text-sm text-muted-foreground">
         Recommended jobs are coming soon (Module 8).
       </div>
     </div>

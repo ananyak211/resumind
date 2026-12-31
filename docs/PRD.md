@@ -158,18 +158,18 @@ Empty state: a card that explains the three steps with "Upload resume".
 
 ### 3.6 Design system
 
-Updated 31 Dec 2026 for the landing motion and type revamp. Product rules (truth, fidelity, approval) are unchanged.
+Updated 31 Dec 2026 for the white-canvas colour pass. Product rules (truth, fidelity, approval) are unchanged.
 
 | Token | Value |
 |---|---|
-| Font | Geist for UI and resume body; Bricolage Grotesque 700 / 800 for headlines on every page. Body 15 px, small 13 px. App headings 18 / 24 / 32 px at weight 700. Marketing hero 40 / 56 / 72 px at weight 800. UI weights 400 / 600 / 700 |
-| Marketing canvas | Near-black #09090B, off-white text #FAFAFA, muted #A1A1AA, cards #18181B, borders rgba(255,255,255,0.10) |
-| Marketing CTA | Off-white fill #FAFAFA, near-black label #09090B |
-| App primary | Near-black #18181B (hover #27272A); used for buttons, focus rings, and active nav |
+| Font | Geist for UI and resume body; Instrument Serif italic for marketing supporting lines; Bricolage Grotesque 700 / 800 for headlines on every page. Body 15 px, small 13 px. App headings 18 / 24 / 32 px at weight 700. Marketing hero 40 / 56 / 72 px at weight 800. UI weights 400 / 600 / 700 |
+| Marketing canvas | White #FFFFFF, ink text #0B1F3A, muted #4B5D73, white cards, borders #D5E4F2 |
+| Marketing CTA | Electric blue #155EEF fill, white label #FFFFFF |
+| App primary | Electric blue #155EEF (hover #1248C7); used for buttons, focus rings, and active nav |
 | Accent | Teal #0D9488 for success states and "Met" (badge text uses teal-700 #0F766E for WCAG AA) |
 | Warning / Partial | Amber #D97706 (badge text amber-700 #B45309) |
 | Danger / Missing | Rose #E11D48 (badge text rose-700 #BE123C) |
-| App neutrals | Warm stone: page background #F6F4F0, cards #FFFFFF, borders #E7E5E4, muted text #57534E |
+| App neutrals | Cool white: page background #F7FBFF, cards #FFFFFF, borders #D5E4F2, muted text #4B5D73 |
 | Radius | 10 px app cards, 8 px inputs, full pill for buttons and chips |
 | Spacing | 4 px base scale |
 | Diff colours | Inserted text: green highlight #DCFCE7; removed text: red strikethrough #FEE2E2 |

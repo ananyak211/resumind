@@ -4,47 +4,122 @@ import { BarChart3, Briefcase, FileText, Layers, MessageCircle, Sparkles, Target
 import { Faq } from "@/components/landing/Faq";
 import { LandingHeader } from "@/components/landing/Header";
 import { LandingHero } from "@/components/landing/Hero";
+import { HowItWorks } from "@/components/landing/HowItWorks";
 import { MarketingFooter } from "@/components/marketing/Footer";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Button } from "@/components/ui/button";
 
 const PROBLEMS = [
   {
-    title: "Generic resumes get ignored",
-    body: "Sending the same resume to every job reads as generic to ATS filters and to the person who opens the file.",
+    index: "01",
+    title: "The same resume, sent everywhere",
+    body: "A file written for no job in particular reads as generic to the filter and to the person who opens it.",
   },
   {
-    title: "AI tools invent claims",
-    body: "Most rewrite tools add numbers, titles, or skills you never claimed. That becomes a problem the moment someone asks about them.",
+    index: "02",
+    title: "Rewrites that add claims",
+    body: "Most AI tools invent numbers, titles, and skills. That falls apart the moment someone asks about them.",
   },
   {
-    title: "Versions get lost",
-    body: "After a few applications, it is hard to remember which resume went to which company, or what changed.",
+    index: "03",
+    title: "No record of what you sent",
+    body: "After a few applications, the versions blur together and nobody remembers which resume went where.",
   },
-];
-
-const HOW_IT_WORKS = [
-  { step: "1", title: "Upload your resume", body: "DOCX recommended, PDF supported. Your original file stays untouched." },
-  { step: "2", title: "Paste a job description", body: "Resumind extracts the real requirements and marks each one Met, Partial, or Missing." },
-  { step: "3", title: "Review and accept suggestions", body: "Every suggestion cites a line already in your resume. Nothing is applied until you approve it." },
-  { step: "4", title: "Download in your own format", body: "DOCX exports edit text in the original file. Fonts, styles, and margins stay as they were." },
 ];
 
 const FEATURES = [
-  { icon: Target, title: "Personalization", body: "Fact-checked rewrites for one job at a time, with the source line shown on every card." },
-  { icon: BarChart3, title: "Analysis", body: "A quality score out of 100, with issues you can fix in the resume." },
-  { icon: MessageCircle, title: "Assistant", body: "Ask for an edit. The same truth rules still apply." },
-  { icon: FileText, title: "Cover letters", body: "A letter built from the facts in the tailored resume, not from invented claims." },
-  { icon: Layers, title: "Version library", body: "Master and tailored versions, with diffs, kept as separate records." },
-  { icon: Briefcase, title: "Job recommendations", body: "Open roles ranked by how well your master resume covers their requirements." },
-  { icon: TrendingUp, title: "Tracker", body: "Each application stays linked to the resume version you sent." },
-  { icon: Sparkles, title: "Interview prep", body: "Likely questions and talking points drawn from your own facts." },
-  { icon: Timer, title: "Insights", body: "See which roles, versions, and coverage levels are getting responses." },
-];
+  {
+    icon: Target,
+    title: "Tailor for one job",
+    id: "personalization",
+    body: "Rewrite only the lines that matter for this role, and show the source sentence on every suggestion.",
+    span: "sm:col-span-3 sm:row-span-2",
+    lead: true,
+  },
+  {
+    icon: BarChart3,
+    title: "Score the resume",
+    id: "analysis",
+    body: "A quality score out of 100, with issues you can fix in the file.",
+    span: "sm:col-span-3",
+    lead: false,
+  },
+  {
+    icon: MessageCircle,
+    title: "Ask for an edit",
+    id: "assistant",
+    body: "Request a change in plain language. The same truth rules still apply.",
+    span: "sm:col-span-3",
+    lead: false,
+  },
+  {
+    icon: FileText,
+    title: "Write the letter",
+    id: "cover-letters",
+    body: "A cover letter built from the tailored resume, using facts already in the file.",
+    span: "sm:col-span-2",
+    lead: false,
+  },
+  {
+    icon: Layers,
+    title: "Keep every version",
+    id: "version-library",
+    body: "Master and tailored copies stay separate, with a diff for what changed.",
+    span: "sm:col-span-2",
+    lead: false,
+  },
+  {
+    icon: Briefcase,
+    title: "Find matching roles",
+    id: "job-recommendations",
+    body: "Open jobs ranked by how well your master resume covers the requirements.",
+    span: "sm:col-span-2",
+    lead: false,
+  },
+  {
+    icon: TrendingUp,
+    title: "Track what you sent",
+    id: "tracker",
+    body: "Each application stays linked to the resume version that went out.",
+    span: "sm:col-span-2",
+    lead: false,
+  },
+  {
+    icon: Sparkles,
+    title: "Prep from your work",
+    id: "interview-prep",
+    body: "Likely questions and talking points drawn from facts already on the resume.",
+    span: "sm:col-span-2",
+    lead: false,
+  },
+  {
+    icon: Timer,
+    title: "See what gets replies",
+    id: "insights",
+    body: "Which roles, versions, and coverage levels are actually getting responses.",
+    span: "sm:col-span-2",
+    lead: false,
+  },
+] as const;
 
-function featureId(title: string) {
-  return title.toLowerCase().replace(/\s+/g, "-");
-}
+const TRUST = [
+  {
+    index: "01",
+    title: "Every rewrite cites a line you already wrote",
+    body: "A suggestion points back to the master resume, so you can see exactly where it came from.",
+  },
+  {
+    index: "02",
+    title: "The original file is never overwritten",
+    body: "Tailored copies are separate records. You approve every change before anything is exported.",
+  },
+  {
+    index: "03",
+    title: "Contact details never go to the model",
+    body: "Your data stays private and is never used to train a model.",
+    privacy: true,
+  },
+] as const;
 
 export default function LandingPage() {
   return (
@@ -53,89 +128,96 @@ export default function LandingPage() {
       <main id="main" className="flex flex-col gap-24 pb-24">
         <LandingHero />
 
-        <section className="mx-auto grid max-w-5xl grid-cols-1 gap-4 px-4 sm:grid-cols-3">
-          {PROBLEMS.map((p) => (
-            <div key={p.title} className="rounded-[10px] border border-border bg-card p-5">
-              <h2 className="text-lg">{p.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-            </div>
+        <section className="mx-auto w-full max-w-5xl px-4">
+          <p className="font-italic mb-2 text-lg text-muted-foreground">Why the usual approach fails</p>
+          {PROBLEMS.map((problem, index) => (
+            <article
+              key={problem.title}
+              className={`grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 py-8 sm:grid-cols-[7rem_1fr] sm:gap-x-10 ${
+                index === 0 ? "border-t border-border" : ""
+              } border-b border-border`}
+            >
+              <p className="font-display text-3xl text-primary sm:text-5xl">{problem.index}</p>
+              <div>
+                <h2 className="font-display text-2xl sm:text-4xl">{problem.title}</h2>
+                <p className="font-italic mt-3 max-w-2xl text-lg text-muted-foreground">{problem.body}</p>
+              </div>
+            </article>
           ))}
         </section>
 
-        <section id="how-it-works" className="mx-auto max-w-5xl px-4">
-          <h2 className="font-display mb-3 text-center text-3xl sm:text-4xl">How it works</h2>
-          <p className="mx-auto mb-8 max-w-2xl text-center text-muted-foreground">
-            Four steps from the resume you already have to a tailored copy you can defend in an interview.
-          </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-            {HOW_IT_WORKS.map((s) => (
-              <div key={s.step} className="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-4">
-                <span className="text-xs font-semibold text-muted-foreground">Step {s.step}</span>
-                <h3 className="text-base">{s.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <HowItWorks />
 
-        <section id="features" className="mx-auto max-w-5xl px-4">
-          <h2 className="font-display mb-3 text-center text-3xl sm:text-4xl">Everything you need to apply well</h2>
-          <p className="mx-auto mb-8 max-w-2xl text-center text-muted-foreground">
-            Tailoring is the core. Analysis, versions, and the rest of the search stay tied to the same resume and the same facts.
+        <section id="features" className="mx-auto max-w-5xl scroll-mt-24 px-4">
+          <h2 className="font-display mb-3 text-center text-3xl sm:text-4xl">The search, tied to one resume</h2>
+          <p className="font-italic mx-auto mb-8 max-w-2xl text-center text-lg text-muted-foreground">
+            Tailoring is the core. Analysis, versions, and everything after stay attached to the same facts.
           </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {FEATURES.map((f) => (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
+            {FEATURES.map((feature) => (
               <a
-                key={f.title}
-                id={featureId(f.title)}
-                href={`#${featureId(f.title)}`}
-                className="flex flex-col gap-2 rounded-[10px] border border-border bg-card p-5 transition-colors hover:border-white/20"
+                key={feature.id}
+                id={feature.id}
+                href={`#${feature.id}`}
+                className={`flex scroll-mt-24 flex-col justify-between gap-6 rounded-[10px] p-6 transition-colors ${feature.span} ${
+                  feature.lead
+                    ? "min-h-[240px] bg-[#0B1F3A] text-white hover:bg-[#132a4d] sm:min-h-[320px]"
+                    : "border border-border bg-white hover:border-primary/40"
+                }`}
               >
-                <f.icon className="size-5 text-foreground" aria-hidden="true" />
-                <h3 className="text-base">{f.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                <feature.icon className={`size-5 ${feature.lead ? "text-[#7dd3fc]" : "text-primary"}`} aria-hidden="true" />
+                <div>
+                  <h3 className={`font-display ${feature.lead ? "text-3xl sm:text-4xl" : "text-xl"}`}>{feature.title}</h3>
+                  <p className={`mt-2 text-sm leading-relaxed ${feature.lead ? "max-w-md text-white/80" : "text-muted-foreground"}`}>
+                    {feature.body}
+                  </p>
+                </div>
               </a>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-5xl grid-cols-1 gap-4 px-4 sm:grid-cols-3">
-          <div className="rounded-[10px] border border-border bg-card p-5">
-            <h2 className="text-lg">Every change shows its source</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Each suggestion points back to a line in your master resume, so you can see exactly where the rewrite came from.
-            </p>
-          </div>
-          <div className="rounded-[10px] border border-border bg-card p-5">
-            <h2 className="text-lg">Your file stays yours</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              The original upload is never rewritten. Tailored copies are separate records, and you approve every change before export.
-            </p>
-          </div>
-          <div className="rounded-[10px] border border-border bg-card p-5">
-            <h2 className="text-lg">Private by default</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Contact details are stripped before any text reaches a model, and your data is never used to train one.{" "}
-              <Link href="/privacy" className="underline underline-offset-4">
-                Read our privacy policy
-              </Link>
-              .
-            </p>
-          </div>
+        <section className="mx-auto w-full max-w-5xl px-4">
+          <p className="font-italic mb-2 text-lg text-muted-foreground">What stays true</p>
+          {TRUST.map((item, index) => (
+            <article
+              key={item.title}
+              className={`grid grid-cols-1 gap-3 py-8 sm:grid-cols-[7rem_1fr] sm:gap-10 ${
+                index === 0 ? "border-t border-border" : ""
+              } border-b border-border`}
+            >
+              <p className="font-display text-3xl text-primary sm:text-5xl">{item.index}</p>
+              <div>
+                <h2 className="font-display text-2xl sm:text-4xl">{item.title}</h2>
+                <p className="font-italic mt-3 max-w-2xl text-lg text-muted-foreground">
+                  {item.body}
+                  {"privacy" in item && item.privacy ? (
+                    <>
+                      {" "}
+                      <Link href="/privacy" className="underline underline-offset-4">
+                        Read our privacy policy
+                      </Link>
+                      .
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            </article>
+          ))}
         </section>
 
-        <section id="pricing" className="mx-auto max-w-3xl px-4 text-center">
+        <section id="pricing" className="mx-auto max-w-3xl scroll-mt-24 px-4 text-center">
           <h2 className="font-display text-3xl sm:text-4xl">Pricing</h2>
-          <p className="mt-3 text-muted-foreground">Free during beta. No card required to tailor your first resume.</p>
+          <p className="font-italic mt-3 text-lg text-muted-foreground">Free during beta. No card required to tailor your first resume.</p>
         </section>
 
-        <section id="faq" className="px-4">
-          <h2 className="font-display mb-8 text-center text-3xl sm:text-4xl">Frequently asked questions</h2>
+        <section id="faq" className="scroll-mt-24 px-4">
+          <h2 className="font-display mb-8 text-center text-3xl sm:text-4xl">Questions before you start</h2>
           <Faq />
         </section>
 
         <section className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl">Ready to stop sending the same resume everywhere?</h2>
+          <h2 className="font-display text-3xl sm:text-4xl">Stop sending the same resume everywhere</h2>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href="/signup">Tailor my resume free</Link>

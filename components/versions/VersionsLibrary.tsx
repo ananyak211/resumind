@@ -78,13 +78,13 @@ export function VersionsLibrary() {
 
       {versions === null && <p aria-live="polite" className="text-sm text-muted-foreground">Loading your versions…</p>}
       {versions?.length === 0 && (
-        <div className="rounded-[10px] border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-[10px] border border-border bg-white p-8 text-center text-sm text-muted-foreground">
           No versions match these filters yet.
         </div>
       )}
 
       {versions && versions.length > 0 && (
-        <div className="overflow-x-auto rounded-[10px] border border-border bg-card">
+        <div className="overflow-x-auto rounded-[10px] border border-border bg-white">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-muted/50 text-xs uppercase text-muted-foreground">
               <tr>
