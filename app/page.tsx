@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BarChart3, Briefcase, FileText, Layers, MessageCircle, Sparkles, Target, Timer, TrendingUp } from "lucide-react";
 
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-metadata";
 
 import { Faq } from "@/components/landing/Faq";
+import { FeatureGrid } from "@/components/landing/FeatureGrid";
 import { LandingHeader } from "@/components/landing/Header";
 import { LandingHero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -34,81 +34,6 @@ const PROBLEMS = [
     body: "After a few applications, the versions blur together and nobody remembers which resume went where.",
   },
 ];
-
-const FEATURES = [
-  {
-    icon: Target,
-    title: "Tailor for one job",
-    id: "personalization",
-    body: "Rewrite only the lines that matter for this role, and show the source sentence on every suggestion.",
-    span: "sm:col-span-3 sm:row-span-2",
-    lead: true,
-  },
-  {
-    icon: BarChart3,
-    title: "Score the resume",
-    id: "analysis",
-    body: "A quality score out of 100, with issues you can fix in the file.",
-    span: "sm:col-span-3",
-    lead: false,
-  },
-  {
-    icon: MessageCircle,
-    title: "Ask for an edit",
-    id: "assistant",
-    body: "Request a change in plain language. The same truth rules still apply.",
-    span: "sm:col-span-3",
-    lead: false,
-  },
-  {
-    icon: FileText,
-    title: "Write the letter",
-    id: "cover-letters",
-    body: "A cover letter built from the tailored resume, using facts already in the file.",
-    span: "sm:col-span-2",
-    lead: false,
-  },
-  {
-    icon: Layers,
-    title: "Keep every version",
-    id: "version-library",
-    body: "Master and tailored copies stay separate, with a diff for what changed.",
-    span: "sm:col-span-2",
-    lead: false,
-  },
-  {
-    icon: Briefcase,
-    title: "Find matching roles",
-    id: "job-recommendations",
-    body: "Open jobs ranked by how well your master resume covers the requirements.",
-    span: "sm:col-span-2",
-    lead: false,
-  },
-  {
-    icon: TrendingUp,
-    title: "Track what you sent",
-    id: "tracker",
-    body: "Each application stays linked to the resume version that went out.",
-    span: "sm:col-span-2",
-    lead: false,
-  },
-  {
-    icon: Sparkles,
-    title: "Prep from your work",
-    id: "interview-prep",
-    body: "Likely questions and talking points drawn from facts already on the resume.",
-    span: "sm:col-span-2",
-    lead: false,
-  },
-  {
-    icon: Timer,
-    title: "See what gets replies",
-    id: "insights",
-    body: "Which roles, versions, and coverage levels are actually getting responses.",
-    span: "sm:col-span-2",
-    lead: false,
-  },
-] as const;
 
 const TRUST = [
   {
@@ -161,28 +86,7 @@ export default function LandingPage() {
           <p className="font-italic mx-auto mb-8 max-w-2xl text-center text-lg text-muted-foreground">
             Tailoring is the core. Analysis, versions, and everything after stay attached to the same facts.
           </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
-            {FEATURES.map((feature) => (
-              <a
-                key={feature.id}
-                id={feature.id}
-                href={`#${feature.id}`}
-                className={`flex scroll-mt-24 flex-col justify-between gap-6 rounded-[10px] p-6 transition-colors ${feature.span} ${
-                  feature.lead
-                    ? "min-h-[240px] bg-[#0B1F3A] text-white hover:bg-[#132a4d] sm:min-h-[320px]"
-                    : "border border-border bg-white hover:border-primary/40"
-                }`}
-              >
-                <feature.icon className={`size-5 ${feature.lead ? "text-[#7dd3fc]" : "text-primary"}`} aria-hidden="true" />
-                <div>
-                  <h3 className={`font-display ${feature.lead ? "text-3xl sm:text-4xl" : "text-xl"}`}>{feature.title}</h3>
-                  <p className={`mt-2 text-sm leading-relaxed ${feature.lead ? "max-w-md text-white/80" : "text-muted-foreground"}`}>
-                    {feature.body}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
+          <FeatureGrid />
         </section>
 
         <section className="mx-auto w-full max-w-5xl px-4">
