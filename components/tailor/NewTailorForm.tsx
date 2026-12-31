@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ApiClientError, createJob, createTailorSession, getJob, getResume, listResumes } from "@/lib/api-client";
+import { ApiClientError, createJob, createTailorSession, fetchJobPosting, getJob, getResume, listResumes } from "@/lib/api-client";
 
 const MIN_CHARS = 300;
 const MAX_CHARS = 15_000;
@@ -37,6 +37,23 @@ export function NewTailorForm() {
   const [status, setStatus] = useState<"idle" | "analyzing" | "starting" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [baseVersionId, setBaseVersionId] = useState<string | null>(null);
+  const [fetching, setFetching] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+
+  async function fetchFromUrl() {
+    setFetching(true);
+    setFetchError(null);
+    try {
+      const posting = await fetchJobPosting(url);
+      setRawText(posting.raw_text);
+      if (posting.company && !company) setCompany(posting.company);
+    } catch (err) {
+      const message = err instanceof ApiClientError ? err.message : "Couldn't read that page.";
+      setFetchError(`${message} You can paste the job description instead.`);
+    } finally {
+      setFetching(false);
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -145,7 +162,21 @@ export function NewTailorForm() {
         <Input aria-label="Title (optional)" placeholder="Title (optional)" value={title} onChange={(e) => setTitle(e.target.value)} />
         <Input aria-label="Company (optional)" placeholder="Company (optional)" value={company} onChange={(e) => setCompany(e.target.value)} />
       </div>
-      <Input aria-label="Job URL (optional)" placeholder="Job URL (optional)" value={url} onChange={(e) => setUrl(e.target.value)} />
+      <div className="flex flex-col gap-1.5">
+        <div className="flex gap-2">
+          <Input aria-label="Job URL (optional)" placeholder="Job URL (optional)" value={url} onChange={(e) => setUrl(e.target.value)} />
+          <Button type="button" variant="outline" disabled={!url.trim() || fetching || busy} onClick={fetchFromUrl}>
+            {fetching ? "Fetching…" : "Fetch"}
+          </Button>
+        </div>
+        {fetchError ? (
+          <p role="alert" className="text-xs text-danger">
+            {fetchError}
+          </p>
+        ) : (
+          <p className="text-xs text-muted-foreground">Fetch fills in the description from the posting page. Some job boards block this.</p>
+        )}
+      </div>
 
       {error && (
         <p role="alert" className="text-sm text-danger">

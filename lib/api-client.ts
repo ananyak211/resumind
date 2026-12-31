@@ -144,6 +144,14 @@ export function saveJobRecommendation(jobId: string) {
   return fetch(`/api/jobs/${jobId}/save`, { method: "POST" }).then(handle<{ application_id: string; already_saved: boolean }>);
 }
 
+export function fetchJobPosting(url: string) {
+  return fetch("/api/jobs/fetch-url", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url }),
+  }).then(handle<{ raw_text: string; company: string | null }>);
+}
+
 export function createJob(input: { raw_text: string; title?: string; company?: string; url?: string }) {
   return fetch("/api/jobs", {
     method: "POST",
