@@ -29,8 +29,8 @@ export default function OnboardingPage() {
 
   return (
     <MarketingShell>
-      <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-6 px-4 py-10">
-        <Link href="/" className="text-sm font-semibold tracking-tight">
+      <main id="main" className="mx-auto flex min-h-screen max-w-xl flex-col gap-6 px-4 py-10">
+        <Link href="/" className="font-display text-lg tracking-tight">
           Resumind
         </Link>
         <div className="flex flex-col gap-3">

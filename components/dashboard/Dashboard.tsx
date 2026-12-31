@@ -46,7 +46,7 @@ export function Dashboard() {
   if (!data.resume) {
     return (
       <div className="flex flex-col items-center gap-4 rounded-[10px] border border-border bg-card p-10 text-center">
-        <h2 className="text-lg font-semibold">Let&apos;s get your resume in</h2>
+        <h2 className="font-display text-lg">Let&apos;s get your resume in</h2>
         <p className="max-w-sm text-sm text-muted-foreground">
           1. Upload your resume. 2. Review what we found. 3. Tailor it for your first job.
         </p>

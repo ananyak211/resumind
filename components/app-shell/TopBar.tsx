@@ -13,7 +13,7 @@ interface Props {
 export function TopBar({ title, usage, userEmail }: Props) {
   return (
     <header className="flex h-14 items-center justify-between gap-4 border-b border-border bg-card/80 px-4 backdrop-blur-sm md:px-6">
-      <h1 className="truncate text-sm font-semibold tracking-tight">{title}</h1>
+      <h1 className="font-display truncate text-base tracking-tight">{title}</h1>
       <div className="flex items-center gap-3">
         {usage && (
           <span className="hidden text-xs text-muted-foreground sm:inline">

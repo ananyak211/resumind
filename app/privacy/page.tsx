@@ -1,12 +1,13 @@
 import Link from "next/link";
 
+import { MarketingFooter } from "@/components/marketing/Footer";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 
 export default function PrivacyPage() {
   return (
     <MarketingShell>
-      <main className="mx-auto max-w-2xl px-4 py-16 text-sm leading-relaxed">
-        <Link href="/" className="mb-8 inline-block text-sm font-semibold tracking-tight">
+      <main id="main" className="mx-auto max-w-2xl px-4 py-16 text-sm leading-relaxed">
+        <Link href="/" className="font-display mb-8 inline-block text-lg tracking-tight">
           Resumind
         </Link>
         <h1 className="font-display mb-6 text-4xl">Privacy</h1>
@@ -25,6 +26,7 @@ export default function PrivacyPage() {
         </p>
         <p className="text-muted-foreground">This is a beta product; this page will be replaced with a full privacy policy before general availability.</p>
       </main>
+      <MarketingFooter />
     </MarketingShell>
   );
 }

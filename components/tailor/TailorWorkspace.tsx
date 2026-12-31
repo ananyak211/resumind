@@ -152,7 +152,7 @@ export function TailorWorkspace({ sessionId }: { sessionId: string }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="font-display text-lg tracking-tight">
             {data.job?.title ?? "Role"} {data.job?.company ? `· ${data.job.company}` : ""}
           </h2>
           <CoverageRing before={matchReport?.coverage_before ?? 0} after={finalizeResult?.coverageAfter ?? matchReport?.coverage_after ?? null} />

@@ -2,13 +2,14 @@ import { Suspense } from "react";
 import Link from "next/link";
 
 import { AuthForm } from "@/components/auth/AuthForm";
+import { MarketingFooter } from "@/components/marketing/Footer";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 
 export default function LoginPage() {
   return (
     <MarketingShell>
-      <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-4 py-12">
-        <Link href="/" className="text-sm font-semibold tracking-tight">
+      <main id="main" className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center gap-6 px-4 py-12">
+        <Link href="/" className="font-display text-lg tracking-tight">
           Resumind
         </Link>
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
@@ -21,6 +22,7 @@ export default function LoginPage() {
           </Suspense>
         </div>
       </main>
+      <MarketingFooter />
     </MarketingShell>
   );
 }
