@@ -114,7 +114,7 @@ export function VersionDetail({ versionId }: { versionId: string }) {
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-semibold tracking-tight">{version.label ?? "Untitled version"}</h2>
+              <h2 className="font-display text-lg tracking-tight">{version.label ?? "Untitled version"}</h2>
               <Badge variant="outline" className="capitalize">
                 {version.kind}
               </Badge>

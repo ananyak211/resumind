@@ -1,8 +1,19 @@
-/** PRD 3.1 "Product preview": a static mock of the tailoring workspace. Rendered on a light
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+/** PRD 3.1 "Product preview": a mock of the tailoring workspace. Rendered on a light
  * paper surface so Met / Partial / Missing and diffs stay readable on the dark marketing canvas. */
 export function ProductPreview() {
+  const reduced = useReducedMotion();
+
   return (
-    <div className="paper mx-auto grid max-w-5xl grid-cols-1 gap-4 rounded-2xl border border-white/10 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:grid-cols-5 sm:p-5">
+    <motion.div
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0.15 : 0.55, delay: reduced ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className="paper mx-auto grid max-w-5xl grid-cols-1 gap-4 rounded-2xl border border-white/10 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:grid-cols-5 sm:p-5"
+    >
       <div className="flex flex-col gap-2 sm:col-span-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Requirements</p>
         <div className="flex items-center justify-between rounded-lg border border-border bg-white p-2.5 text-xs">
@@ -32,6 +43,6 @@ export function ProductPreview() {
           <p className="mt-1 text-muted-foreground">Ran 14 A/B experiments on checkout; the winning flow cut drop-off by 9%.</p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

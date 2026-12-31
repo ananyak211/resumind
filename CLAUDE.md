@@ -172,7 +172,7 @@ touches it.
 
 | Token | Value |
 |---|---|
-| Font | Geist for UI; Instrument Serif for marketing headlines. Body 15 px, small 13 px. App headings 18 / 24 / 32 px. Marketing hero 40 / 56 / 72 px |
+| Font | Geist for UI and resume body; Bricolage Grotesque 700 / 800 for headlines on every page. Body 15 px, small 13 px. App headings 18 / 24 / 32 px at weight 700. Marketing hero 40 / 56 / 72 px at weight 800 |
 | Marketing canvas | Near-black #09090B, off-white text #FAFAFA, muted #A1A1AA, cards #18181B |
 | Marketing CTA | Off-white fill #FAFAFA, near-black label #09090B |
 | App primary | Near-black #18181B (hover #27272A) |

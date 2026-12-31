@@ -19,7 +19,7 @@ export function Sidebar() {
         collapsed ? "w-16" : "w-60",
       )}
     >
-      <div className="flex h-14 items-center px-4 text-sm font-semibold tracking-tight">
+      <div className="font-display flex h-14 items-center px-4 text-base tracking-tight">
         {collapsed ? "R" : "Resumind"}
       </div>
       <nav className="flex flex-1 flex-col gap-0.5 px-2">
