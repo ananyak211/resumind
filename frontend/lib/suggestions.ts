@@ -1,4 +1,29 @@
-import type { Authorship, Block, ResumeTree, Section, Suggestion } from "@/lib/types";
+import type { Authorship, Block, ResumeTree, Section, SectionType, Suggestion } from "@/lib/types";
+
+const SECTION_TYPE_LABEL: Record<SectionType, string> = {
+  summary: "Summary",
+  experience: "Experience",
+  education: "Education",
+  skills: "Skills",
+  projects: "Projects",
+  other: "Other",
+};
+
+/** Where in the resume a bullet lives, for showing alongside a suggestion (e.g. "Experience —
+ * Senior PM, Acme Corp"). Falls back to just the section name when a bullet isn't under a role. */
+export function locationFor(tree: ResumeTree, bulletId: string): string | null {
+  for (const section of tree.sections) {
+    const sectionLabel = section.heading?.text.trim() || SECTION_TYPE_LABEL[section.type];
+    if (section.blocks.some((b) => b.id === bulletId)) return sectionLabel;
+    for (const role of section.roles) {
+      if (role.bullets.some((b) => b.id === bulletId) || role.header.some((b) => b.id === bulletId)) {
+        const roleLabel = role.header.map((b) => b.text.trim()).filter(Boolean).join(", ");
+        return roleLabel ? `${sectionLabel} — ${roleLabel}` : sectionLabel;
+      }
+    }
+  }
+  return null;
+}
 
 export type SuggestionDecision =
   | { status: "pending" }

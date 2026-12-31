@@ -13,6 +13,7 @@ import {
   decisionFor,
   type Decisions,
   initialDecisions,
+  locationFor,
   resolvedChanges,
 } from "@/lib/suggestions";
 import type { Authorship, Resume, SuggestionsResult, VersionResponse } from "@/lib/types";
@@ -63,22 +64,6 @@ export function SuggestionsReviewScreen({ resumeId, jobId }: Props) {
     setPendingVersion(null);
   }
 
-  /** Bulk actions only touch suggestions still awaiting a decision, so they never undo an
-   * edit or an earlier individual accept/reject. */
-  function decideAllPending(status: "accepted" | "rejected") {
-    if (!suggestions) return;
-    setDecisions((current) => {
-      const next = { ...current };
-      for (const suggestion of suggestions.suggestions) {
-        if (decisionFor(current, suggestion.bullet_id).status === "pending") {
-          next[suggestion.bullet_id] = { status };
-        }
-      }
-      return next;
-    });
-    clearExportedVersion();
-  }
-
   if (loadError) {
     return (
       <p role="alert" className={styles.error}>
@@ -97,6 +82,7 @@ export function SuggestionsReviewScreen({ resumeId, jobId }: Props) {
   const counts = decisionCounts(suggestions.suggestions, decisions);
 
   async function exportVersion() {
+    if (counts.pending > 0) return; // every suggestion must be decided before export; see the disabled button above
     setBusy(true);
     setExportError(null);
     setStatus("Exporting…");
@@ -163,7 +149,7 @@ export function SuggestionsReviewScreen({ resumeId, jobId }: Props) {
           <h1>Review your suggestions</h1>
           <p>
             Accept the wording you want, edit anything that isn&apos;t quite right in your own words, or reject what
-            you don&apos;t want to use.
+            you don&apos;t want to use. You&apos;ll need a decision on every suggestion before you can export.
           </p>
           {suggestions.suggestions.length === 0 ? (
             <p className={styles.muted}>No suggestions were generated for this resume and job.</p>
@@ -175,23 +161,13 @@ export function SuggestionsReviewScreen({ resumeId, jobId }: Props) {
           )}
         </header>
 
-        {suggestions.suggestions.length > 0 && (
-          <div className={styles.bulkActions}>
-            <button type="button" className="button" disabled={busy} onClick={() => decideAllPending("accepted")}>
-              Accept all
-            </button>
-            <button type="button" className="button" disabled={busy} onClick={() => decideAllPending("rejected")}>
-              Reject all
-            </button>
-          </div>
-        )}
-
         <ul className={styles.list}>
           {suggestions.suggestions.map((suggestion) => (
             <SuggestionCard
               key={suggestion.bullet_id}
               suggestion={suggestion}
               decision={decisionFor(decisions, suggestion.bullet_id)}
+              location={locationFor(resume.tree, suggestion.bullet_id)}
               busy={busy}
               onAccept={() => decide(suggestion.bullet_id, { status: "accepted" })}
               onEdit={(text) => decide(suggestion.bullet_id, { status: "edited", text })}
@@ -203,6 +179,11 @@ export function SuggestionsReviewScreen({ resumeId, jobId }: Props) {
 
         <div className={styles.exportBox}>
           <p className={styles.disclaimer}>Only keep changes that are true for you.</p>
+          {counts.pending > 0 && (
+            <p className={styles.reviewHint}>
+              Review every suggestion above before you can export — {counts.pending} not yet decided.
+            </p>
+          )}
           <p role="status" aria-live="polite" className={styles.status}>
             {status}
           </p>
@@ -236,7 +217,12 @@ export function SuggestionsReviewScreen({ resumeId, jobId }: Props) {
               Download tailored resume
             </button>
           ) : (
-            <button type="button" className="button button-primary" disabled={busy} onClick={exportVersion}>
+            <button
+              type="button"
+              className="button button-primary"
+              disabled={busy || counts.pending > 0}
+              onClick={exportVersion}
+            >
               Export tailored resume
             </button>
           )}

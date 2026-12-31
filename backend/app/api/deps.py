@@ -1,4 +1,6 @@
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, Request
@@ -14,6 +16,7 @@ class AppServices:
     repo: InMemoryRepository
     blobs: LocalBlobStore
     transport: LLMTransport | None = None  # None means the real LLM client
+    pdf_converter: Callable[[Path], bytes] | None = None  # None means the real docx_to_pdf (shells out to LibreOffice)
     max_upload_bytes: int = 5 * 1024 * 1024
 
 

@@ -1,21 +1,49 @@
 .layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
   align-items: start;
 }
 
 @media (min-width: 900px) {
   .layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
   }
 }
 
-.chatColumn {
+/* --- Conversation card --------------------------------------------------- */
+
+.chatCard {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(20, 16, 8, 0.03), 0 8px 24px -16px rgba(20, 16, 8, 0.12);
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chatHeaderDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.chatHeaderTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .messages {
@@ -23,52 +51,182 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0 0 8px;
-  padding: 0;
-  max-height: 60vh;
+  margin: 0;
+  padding: 2px 2px 0;
+  max-height: 50vh;
   overflow-y: auto;
 }
 
 .hint {
   color: var(--muted);
-  font-size: 0.95em;
+  font-size: 0.92em;
+  line-height: 1.5;
+  padding: 2px 2px 4px;
 }
 
 .userBubble {
   align-self: flex-end;
-  max-width: 85%;
+  max-width: 82%;
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: 16px 16px 4px 16px;
   background: var(--accent);
-  color: var(--accent-contrast, #fff);
+  color: var(--accent-text, #fff);
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 .assistantBubble {
   align-self: flex-start;
-  max-width: 85%;
+  max-width: 82%;
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.typingBubble {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
   background: var(--surface-tint);
   border: 1px solid var(--border);
 }
 
+.typingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.6;
+  animation: typingPulse 1.1s infinite ease-in-out;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typingPulse {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+/* --- Prompt suggestions --------------------------------------------------- */
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggestionChip {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-tint);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.suggestionChip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--foreground);
+  background: var(--surface);
+}
+
+.suggestionChip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- Input bar ------------------------------------------------------------ */
+
 .form {
   display: flex;
-  gap: 8px;
+}
+
+.inputBar {
+  flex: 1;
+  display: flex;
   align-items: flex-end;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: border-color 0.15s ease;
+}
+
+.inputBar:focus-within {
+  border-color: var(--accent);
 }
 
 .input {
   flex: 1;
-  resize: vertical;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  padding: 8px 10px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 0;
   font: inherit;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  max-height: 140px;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.sendButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-text, #fff);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.sendButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .status {
   margin: 0;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .error {
@@ -84,20 +242,49 @@
   clip: rect(0 0 0 0);
 }
 
+/* --- Drafts panel ----------------------------------------------------------- */
+
 .draftColumn {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(20, 16, 8, 0.03), 0 8px 24px -16px rgba(20, 16, 8, 0.12);
+}
+
+.draftHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .draftHeading {
   margin: 0;
-  font-size: 1em;
+  font-size: 1rem;
+}
+
+.draftCount {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 1px 8px;
 }
 
 .muted {
   color: var(--muted);
+}
+
+.emptyState {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 24px 16px;
+  text-align: center;
 }
 
 .draftList {
@@ -107,14 +294,16 @@
   gap: 12px;
   margin: 0;
   padding: 0;
+  max-height: 68vh;
+  overflow-y: auto;
 }
 
 .draftCard {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
   background: var(--surface-tint);
   border: 1px solid var(--border);
 }
@@ -122,10 +311,91 @@
 .draftRequirement {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .draftText {
   margin: 0;
   font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.draftEditInput {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+  resize: vertical;
+}
+
+.draftActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.draftIconButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.draftIconButton:hover:not(:disabled) {
+  color: var(--foreground);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.draftAddButton,
+.draftAddButtonSaved {
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.draftAddButton {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text, #fff);
+}
+
+.draftAddButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.draftAddButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.draftAddButtonSaved {
+  border: 1px solid var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+  cursor: default;
 }

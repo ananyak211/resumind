@@ -24,61 +24,52 @@ export function lengthProblem(length: number): string | null {
   return null;
 }
 
+/** Falls back to a company name guessed from the domain when the page doesn't expose one. */
+export function companyFromUrl(url: string): string {
+  let hostname: string;
+  try {
+    hostname = new URL(url).hostname;
+  } catch {
+    return "this company";
+  }
+  const label = hostname.replace(/^www\./, "").split(".")[0];
+  if (!label) return "this company";
+  return (label.charAt(0).toUpperCase() + label.slice(1)).slice(0, MAX_COMPANY_CHARACTERS);
+}
+
 export function JobForm({ resumeId, onReady, pollIntervalMs }: Props) {
-  const companyRef = useRef<HTMLInputElement>(null);
-  const textRef = useRef<HTMLTextAreaElement>(null);
-  const [company, setCompany] = useState("");
-  const [text, setText] = useState("");
+  const urlRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState("");
   const [busy, setBusy] = useState(false);
   const [duplicateJob, setDuplicateJob] = useState<(TaskAccepted & { job_id: string }) | null>(null);
   const [jobUrl, setJobUrl] = useState("");
-  const [fetchingUrl, setFetchingUrl] = useState(false);
-  const [urlError, setUrlError] = useState<string | null>(null);
-  const length = text.trim().length;
-  const over = length > MAX_JD_CHARACTERS;
 
-  async function handleFetchUrl() {
-    const url = jobUrl.trim();
-    if (!url) return setUrlError("Paste a job posting link first.");
-    setUrlError(null);
-    setFetchingUrl(true);
-    try {
-      const fetched = await fetchJobUrl(url);
-      setText(fetched.text);
-      if (fetched.suggested_company && !company.trim()) setCompany(fetched.suggested_company);
-      setError(null);
-    } catch (err) {
-      setUrlError(messageFor(err));
-    } finally {
-      setFetchingUrl(false);
-    }
-  }
-
-  function fail(message: string, focusCompany = false) {
+  function fail(message: string) {
     setError(message);
     setProgress("");
     setBusy(false);
-    (focusCompany ? companyRef : textRef).current?.focus();
+    urlRef.current?.focus();
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmedCompany = company.trim();
-    if (!trimmedCompany) return fail("Enter the company you're applying to.", true);
-    if (trimmedCompany.length > MAX_COMPANY_CHARACTERS) {
-      return fail(`Keep the company name under ${MAX_COMPANY_CHARACTERS} characters.`, true);
-    }
-    const problem = lengthProblem(length);
-    if (problem) return fail(problem);
+    const url = jobUrl.trim();
+    if (!url) return fail("Paste a job posting link first.");
 
     setError(null);
     setDuplicateJob(null);
     setBusy(true);
     try {
+      setProgress("Reading the job posting…");
+      const fetched = await fetchJobUrl(url);
+      const text = fetched.text;
+      const problem = lengthProblem(text.trim().length);
+      if (problem) return fail(problem);
+      const company = fetched.suggested_company?.trim() || companyFromUrl(url);
+
       setProgress("Reading the job description…");
-      const job = await createJob(resumeId, text, trimmedCompany);
+      const job = await createJob(resumeId, text, company);
       if (job.duplicate) {
         setProgress("");
         setBusy(false);
@@ -106,85 +97,30 @@ export function JobForm({ resumeId, onReady, pollIntervalMs }: Props) {
     }
   }
 
-  const describedBy = ["jd-hint", "jd-count", error ? "jd-error" : null].filter(Boolean).join(" ");
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <label htmlFor="jd-url" className={styles.label}>
-        Job posting link (optional)
+        Job posting link
       </label>
       <p id="jd-url-hint" className={styles.hint}>
-        Paste a link and we&apos;ll pull in the text below — works for most company career pages; some job boards
-        block this, so paste the text yourself if it doesn&apos;t work.
+        Paste the link to the job posting — works for most company career pages; some job boards block this.
       </p>
-      <div className={styles.urlRow}>
-        <input
-          id="jd-url"
-          name="jobUrl"
-          type="url"
-          placeholder="https://company.com/careers/job-id"
-          value={jobUrl}
-          onChange={(e) => {
-            setJobUrl(e.target.value);
-            setUrlError(null);
-          }}
-          aria-describedby={urlError ? "jd-url-hint jd-url-error" : "jd-url-hint"}
-          aria-invalid={urlError ? true : undefined}
-          disabled={busy || fetchingUrl}
-          className={styles.urlInput}
-        />
-        <button type="button" className="button" disabled={busy || fetchingUrl} onClick={handleFetchUrl}>
-          {fetchingUrl ? "Fetching…" : "Fetch"}
-        </button>
-      </div>
-      {urlError && (
-        <p id="jd-url-error" role="alert" className={styles.error}>
-          {urlError}
-        </p>
-      )}
-
-      <label htmlFor="jd-company" className={styles.label}>
-        Company
-      </label>
       <input
-        ref={companyRef}
-        id="jd-company"
-        name="company"
-        type="text"
-        value={company}
+        ref={urlRef}
+        id="jd-url"
+        name="jobUrl"
+        type="url"
+        placeholder="https://company.com/careers/job-id"
+        value={jobUrl}
         onChange={(e) => {
-          setCompany(e.target.value);
+          setJobUrl(e.target.value);
           setError(null);
         }}
-        aria-invalid={error && !company.trim() ? true : undefined}
-        disabled={busy}
-        className={styles.companyInput}
-      />
-
-      <label htmlFor="jd-text" className={styles.label}>
-        Job description
-      </label>
-      <p id="jd-hint" className={styles.hint}>
-        Paste the full posting, including requirements and responsibilities ({MIN_JD_CHARACTERS} to{" "}
-        {MAX_JD_CHARACTERS.toLocaleString("en")} characters).
-      </p>
-      <textarea
-        ref={textRef}
-        id="jd-text"
-        name="text"
-        rows={14}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          setError(null);
-        }}
-        aria-describedby={describedBy}
+        aria-describedby={error ? "jd-url-hint jd-error" : "jd-url-hint"}
         aria-invalid={error ? true : undefined}
         disabled={busy}
-        className={styles.textarea}
+        className={styles.urlInput}
       />
-      <p id="jd-count" className={over ? styles.countOver : styles.count}>
-        {length.toLocaleString("en")} / {MAX_JD_CHARACTERS.toLocaleString("en")} characters
-      </p>
       {error && (
         <p id="jd-error" role="alert" className={styles.error}>
           {error}
@@ -202,7 +138,7 @@ export function JobForm({ resumeId, onReady, pollIntervalMs }: Props) {
         </p>
       )}
       <button type="submit" className="button button-primary" disabled={busy}>
-        {busy ? "Working…" : `Download tailored resume${company.trim() ? ` for ${company.trim()}` : ""}`}
+        {busy ? "Working…" : "Download tailored resume"}
       </button>
     </form>
   );

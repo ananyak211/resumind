@@ -41,6 +41,7 @@ const MESSAGES: Record<string, string> = {
   no_suggestions: "Generate suggestions for this resume and job first.",
   no_recommendations: "Generate role suggestions for this resume first.",
   change_not_suggested: "One of your changes no longer matches a suggestion. Reload the page and try again.",
+  export_failed: "Could not prepare your résumé as a PDF. Please try again.",
   version_locked: "This version is locked because it's linked to a submitted application. Duplicate it to make further changes.",
 };
 

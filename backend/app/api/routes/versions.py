@@ -11,12 +11,13 @@ from app.api.deps import AppServices, Services
 from app.api.errors import ApiError
 from app.api.views import library_version
 from app.schemas.api import ApplicationStatusUpdate, LibraryVersion, VersionCreate, VersionResponse
+from app.services.pdf_export import PdfExportError, docx_to_pdf
 from app.services.writing import apply_changes
 from app.storage.repository import ResumeRecord, VersionRecord
 
 router = APIRouter(prefix="/versions", tags=["versions"])
 
-DOCX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+PDF_MEDIA_TYPE = "application/pdf"
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
@@ -139,9 +140,20 @@ def set_application_status(
 async def _export(
     services: AppServices, resume: ResumeRecord, changes: dict[str, str]
 ) -> tuple[str, list[dict[str, Any]]]:
+    """Writes a tailored DOCX (rule 4: edited in place, see apply_changes), then converts that
+    exact file to PDF for download - the DOCX itself is never offered to the user or kept
+    around once the conversion succeeds, so the blob store only has to hold one export file."""
     original = services.blobs.path(resume.blob_key)
-    export_key, export_path = services.blobs.new_path()
-    warnings = await run_in_threadpool(apply_changes, original, changes, export_path)
+    _, docx_path = services.blobs.new_path(suffix=".docx")
+    warnings = await run_in_threadpool(apply_changes, original, changes, docx_path)
+    converter = services.pdf_converter or docx_to_pdf
+    try:
+        pdf_bytes = await run_in_threadpool(converter, docx_path)
+    except PdfExportError:
+        raise ApiError(502, "export_failed", "Could not prepare your résumé as a PDF. Please try again.") from None
+    finally:
+        docx_path.unlink(missing_ok=True)
+    export_key = services.blobs.put(pdf_bytes, suffix=".pdf")
     return export_key, [w.model_dump() for w in warnings]
 
 
@@ -164,10 +176,10 @@ def _response(version: VersionRecord) -> VersionResponse:
 def download_version(version_id: str, user: CurrentUser, services: Services) -> FileResponse:
     version = services.repo.version(user.id, version_id)
     resume = services.repo.resume(user.id, version.resume_id)
-    filename = f"{Path(resume.filename).stem}-tailored.docx"
+    filename = f"{Path(resume.filename).stem}-tailored.pdf"
     capture(
         user.id,
         "resume_exported",
-        {"version_id": version.id, "resume_id": version.resume_id, "job_id": version.job_id, "file_type": "docx"},
+        {"version_id": version.id, "resume_id": version.resume_id, "job_id": version.job_id, "file_type": "pdf"},
     )
-    return FileResponse(services.blobs.path(version.export_blob_key), media_type=DOCX_MEDIA_TYPE, filename=filename)
+    return FileResponse(services.blobs.path(version.export_blob_key), media_type=PDF_MEDIA_TYPE, filename=filename)

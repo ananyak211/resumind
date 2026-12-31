@@ -32,11 +32,6 @@
   font-weight: 600;
 }
 
-.bulkActions {
-  display: flex;
-  gap: 8px;
-}
-
 .list {
   list-style: none;
   display: flex;
@@ -58,6 +53,11 @@
 
 .disclaimer {
   font-weight: 700;
+}
+
+.reviewHint {
+  color: var(--warning-text);
+  font-size: 0.9rem;
 }
 
 .status {
