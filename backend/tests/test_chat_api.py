@@ -119,12 +119,41 @@ def test_a_grounded_draft_is_returned_and_persisted(
 
     assert response.status_code == 200
     drafts = response.json()["drafts"]
-    assert drafts["preferred_skills.0"]["text"] == "I containerized and deployed a service with Kubernetes."
+    # The leading first-person subject is stripped mechanically, regardless of whether the
+    # model followed the prompt's resume-bullet-style instruction - see test_chat_api.py's
+    # test_a_draft_that_still_reads_first_person_after_stripping_is_dropped for the other half.
+    assert drafts["preferred_skills.0"]["text"] == "Containerized and deployed a service with Kubernetes."
     assert drafts["preferred_skills.0"]["requirement_id"] == "preferred_skills.0"
     assert drafts["preferred_skills.0"]["requirement_text"]  # filled in from the real requirement, not the model
 
     fetched = client.get(_path(resume_id, job_id), headers=AUTH_A).json()
     assert fetched == response.json()
+
+
+def test_a_draft_that_still_reads_first_person_after_stripping_is_dropped(
+    client: TestClient, resume_id: str, job_id: str, evidence_ready: None, responses: dict[str, Any]
+) -> None:
+    responses["chat"] = _chat_response(
+        "Got it, here's a draft.",
+        [{"requirement_id": "preferred_skills.0", "text": "Worked with my team to deploy a service with Kubernetes."}],
+    )
+
+    response = client.post(_path(resume_id, job_id), json={"message": "I did deploy with Kubernetes once"}, headers=AUTH_A)
+
+    assert response.json()["drafts"] == {}
+
+
+def test_a_draft_with_no_first_person_wording_passes_through_unchanged(
+    client: TestClient, resume_id: str, job_id: str, evidence_ready: None, responses: dict[str, Any]
+) -> None:
+    responses["chat"] = _chat_response(
+        "Got it, here's a draft.",
+        [{"requirement_id": "preferred_skills.0", "text": "Containerized and deployed a service with Kubernetes."}],
+    )
+
+    response = client.post(_path(resume_id, job_id), json={"message": "I did deploy with Kubernetes once"}, headers=AUTH_A)
+
+    assert response.json()["drafts"]["preferred_skills.0"]["text"] == "Containerized and deployed a service with Kubernetes."
 
 
 def test_a_draft_for_an_id_that_isnt_a_real_requirement_is_dropped(

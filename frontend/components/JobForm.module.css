@@ -10,29 +10,8 @@
   font-size: 1.05rem;
 }
 
-.hint,
-.count {
+.hint {
   color: var(--muted);
-}
-
-.countOver {
-  color: var(--danger);
-  font-weight: 600;
-}
-
-.textarea {
-  width: 100%;
-  font: inherit;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--foreground);
-  resize: vertical;
-}
-
-.textarea[aria-invalid="true"] {
-  border-color: var(--danger);
 }
 
 .error {
@@ -45,38 +24,16 @@
   color: var(--muted);
 }
 
-.companyInput {
-  width: 100%;
-  max-width: 360px;
-  font: inherit;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--foreground);
-  margin-bottom: 4px;
-}
-
-.companyInput[aria-invalid="true"] {
-  border-color: var(--danger);
-}
-
-.urlRow {
-  display: flex;
-  gap: 8px;
+.urlInput {
   width: 100%;
   max-width: 520px;
-  margin-bottom: 4px;
-}
-
-.urlInput {
-  flex: 1;
   font: inherit;
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
   color: var(--foreground);
+  margin-bottom: 4px;
 }
 
 .urlInput[aria-invalid="true"] {

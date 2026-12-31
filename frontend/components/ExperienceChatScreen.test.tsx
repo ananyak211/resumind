@@ -73,6 +73,20 @@ describe("ExperienceChatScreen", () => {
     expect(api.bodyOf(SEND)).toEqual({ message: "I helped mentor two junior engineers" });
   });
 
+  it("sends on Enter, and inserts a newline on Shift+Enter instead", async () => {
+    const api = renderScreen({
+      [SEND]: { body: { messages: [{ role: "user", text: "Line one" }], drafts: {} } },
+    });
+
+    const input = await screen.findByLabelText("Message");
+    await api.user.type(input, "Line one{Shift>}{Enter}{/Shift}Line two");
+    expect((input as HTMLTextAreaElement).value).toBe("Line one\nLine two");
+
+    await api.user.keyboard("{Enter}");
+
+    await vi.waitFor(() => expect(api.bodyOf(SEND)).toEqual({ message: "Line one\nLine two" }));
+  });
+
   it("rejects an empty message without contacting the server", async () => {
     const api = renderScreen();
 
@@ -100,13 +114,74 @@ describe("ExperienceChatScreen", () => {
       [STATEMENTS]: { body: { resume_id: "resume-1", job_id: "job-1", mapped: true, items: [] } },
     });
 
-    const useButton = await screen.findByRole("button", { name: "Use this as my statement" });
+    const useButton = await screen.findByRole("button", { name: "Add to resume" });
     await api.user.click(useButton);
 
-    expect(await screen.findByRole("button", { name: "Saved ✓" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Added ✓" })).toBeTruthy();
     expect(api.bodyOf(STATEMENTS)).toEqual({
       statements: { "preferred_skills.0": "Set up a CI pipeline for a side project." },
     });
+  });
+
+  it("clicking a prompt suggestion fills the message input", async () => {
+    const api = renderScreen();
+
+    await screen.findByLabelText("Message");
+    await api.user.click(screen.getByRole("button", { name: "Describe my leadership experience" }));
+
+    expect(screen.getByLabelText("Message")).toHaveProperty("value", "Describe my leadership experience");
+  });
+
+  it("edits a draft before adding it to the resume", async () => {
+    const api = renderScreen({
+      [CHAT]: {
+        body: {
+          messages: [],
+          drafts: {
+            "preferred_skills.0": {
+              requirement_id: "preferred_skills.0",
+              requirement_text: "CI/CD experience",
+              text: "Set up a CI pipeline for a side project.",
+            },
+          },
+        },
+      },
+      [STATEMENTS]: { body: { resume_id: "resume-1", job_id: "job-1", mapped: true, items: [] } },
+    });
+
+    await api.user.click(await screen.findByRole("button", { name: "Edit" }));
+    const editBox = screen.getByLabelText("Edit draft for CI/CD experience");
+    await api.user.clear(editBox);
+    await api.user.type(editBox, "Built and maintained a CI pipeline for a side project.");
+    await api.user.click(screen.getByRole("button", { name: "Add to resume" }));
+
+    await screen.findByRole("button", { name: "Added ✓" });
+    expect(api.bodyOf(STATEMENTS)).toEqual({
+      statements: { "preferred_skills.0": "Built and maintained a CI pipeline for a side project." },
+    });
+  });
+
+  it("copies a draft to the clipboard", async () => {
+    const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+    const api = renderScreen({
+      [CHAT]: {
+        body: {
+          messages: [],
+          drafts: {
+            "preferred_skills.0": {
+              requirement_id: "preferred_skills.0",
+              requirement_text: "CI/CD experience",
+              text: "Set up a CI pipeline for a side project.",
+            },
+          },
+        },
+      },
+    });
+
+    await api.user.click(await screen.findByRole("button", { name: "Copy" }));
+
+    expect(writeText).toHaveBeenCalledWith("Set up a CI pipeline for a side project.");
+    await screen.findByRole("button", { name: "Copied" });
   });
 
   it("explains a chat failure and lets the user try again", async () => {

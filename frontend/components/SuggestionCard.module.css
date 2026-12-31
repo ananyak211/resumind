@@ -32,6 +32,12 @@
   flex: 1 1 auto;
 }
 
+.location {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 .statusBadge {
   font-size: 0.8rem;
   font-weight: 700;

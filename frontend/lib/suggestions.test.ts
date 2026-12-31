@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { applyChangesToTree, decisionCounts, initialDecisions, resolvedChanges } from "@/lib/suggestions";
+import { applyChangesToTree, decisionCounts, initialDecisions, locationFor, resolvedChanges } from "@/lib/suggestions";
 import type { ResumeTree, Suggestion } from "@/lib/types";
 
 const SUGGESTIONS: Suggestion[] = [
@@ -105,5 +105,45 @@ describe("applyChangesToTree", () => {
 
     expect(result).toEqual(original);
     expect(result).not.toBe(original); // still a fresh object, not the same reference
+  });
+});
+
+describe("locationFor", () => {
+  it("names the section and role for a bullet under a role", () => {
+    expect(locationFor(tree(), "p2")).toBe("Experience — Engineer, Acme");
+  });
+
+  it("prefers the section's own heading text over the generic type label", () => {
+    const withHeading: ResumeTree = {
+      ...tree(),
+      sections: [{ ...tree().sections[0], heading: { id: "h1", kind: "section_heading", text: "Work History" } }],
+    };
+
+    expect(locationFor(withHeading, "p2")).toBe("Work History — Engineer, Acme");
+  });
+
+  it("names just the section when the bullet isn't under a role", () => {
+    const withSkills: ResumeTree = {
+      warnings: [],
+      sections: [
+        {
+          id: "sec-2",
+          type: "skills",
+          heading: null,
+          detected_by: "style",
+          confidence: 1,
+          needs_review: false,
+          review_reasons: [],
+          roles: [],
+          blocks: [{ id: "p9", kind: "text", text: "Go, Kubernetes" }],
+        },
+      ],
+    };
+
+    expect(locationFor(withSkills, "p9")).toBe("Skills");
+  });
+
+  it("returns null for a bullet id that isn't in the tree", () => {
+    expect(locationFor(tree(), "missing")).toBeNull();
   });
 });

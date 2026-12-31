@@ -34,6 +34,28 @@ def test_pdf_to_docx_produces_a_readable_docx_with_the_pdfs_text(tmp_path: Path)
     assert "Led migration of billing service to Python 3.11." in text
 
 
+def test_pdf_to_docx_uses_a_compact_layout_so_a_dense_resume_still_fits_on_one_page(tmp_path: Path) -> None:
+    """Word's blank-document defaults (1in+ margins, ~8pt space-after-paragraph, 1.08x line
+    spacing) reflow 50+ short PDF-extracted lines onto two or three pages even when the source
+    PDF was one page - this pins the tighter layout that fixes that (margins, font, spacing),
+    not just that text comes through."""
+    from docx.shared import Inches, Pt
+
+    data = _pdf_bytes(tmp_path)
+
+    document = Document(io.BytesIO(pdf_to_docx(data)))
+
+    section = document.sections[0]
+    assert section.top_margin <= Inches(0.5)
+    assert section.left_margin <= Inches(0.5)
+    normal = document.styles["Normal"]
+    assert normal.font.name is not None  # an explicit font, not "whatever the renderer defaults to"
+    assert normal.font.size <= Pt(11)
+    for paragraph in document.paragraphs:
+        assert paragraph.paragraph_format.space_after in (None, Pt(0))
+        assert paragraph.paragraph_format.line_spacing in (None, 1.0)
+
+
 def test_pdf_to_docx_rejects_a_password_protected_pdf(tmp_path: Path) -> None:
     data = pdf_builders.build_encrypted_pdf(tmp_path / "secret.pdf").read_bytes()
 

@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     llm_max_concurrency: int = 4  # parallel LLM calls per suggestion run
     prompts_dir: Path = REPO_ROOT / "prompts"
 
+    # DOCX -> PDF export (app/services/pdf_export.py). Downloads are served as PDF so the
+    # user never has to open the file in Word/LibreOffice themselves; the tailored DOCX is
+    # still what apply_changes edits in place, this only renders the final copy. Set this if
+    # soffice isn't on PATH or at the default macOS app bundle location.
+    libreoffice_path: str | None = None
+
     # Analytics (app/analytics.py). With no key set, events are dropped, not queued or sent.
     posthog_api_key: SecretStr | None = None
     posthog_host: str = "https://us.i.posthog.com"

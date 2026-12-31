@@ -70,8 +70,8 @@ describe("TailoredDownloadScreen", () => {
       },
       "GET /versions/v1/download": {
         raw: true,
-        body: "fake docx bytes",
-        headers: { "content-disposition": 'attachment; filename="acme-tailored.docx"' },
+        body: "fake pdf bytes",
+        headers: { "content-disposition": 'attachment; filename="acme-tailored.pdf"' },
       },
     });
 

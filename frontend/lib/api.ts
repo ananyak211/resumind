@@ -167,7 +167,7 @@ export async function downloadVersion(versionId: string): Promise<{ url: string;
     throw new ApiError(response.status, body?.error?.code ?? "unknown_error");
   }
   const disposition = response.headers.get("content-disposition") ?? "";
-  const filename = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? "resume-tailored.docx";
+  const filename = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? "resume-tailored.pdf";
   return { url: URL.createObjectURL(await response.blob()), filename };
 }
 

@@ -104,22 +104,19 @@ describe("SuggestionsReviewScreen", () => {
     expect(screen.getByText("0 accepted · 0 edited · 0 rejected · 2 not yet reviewed")).toBeTruthy();
   });
 
-  it("accept all only decides suggestions still pending, leaving an edit untouched", async () => {
+  it("keeps export disabled until every suggestion has a decision, even once one is accepted", async () => {
     const { user } = renderScreen();
 
-    const edited = await cardFor("Experience with PostgreSQL");
-    await user.click(within(edited).getByRole("button", { name: "Edit" }));
-    await user.clear(within(edited).getByLabelText("Your wording"));
-    await user.type(within(edited).getByLabelText("Your wording"), "My own version.");
-    await user.click(within(edited).getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("button", { name: "Export tailored resume" })).toHaveProperty("disabled", true);
+    expect(screen.getByText(/Review every suggestion above/)).toBeTruthy();
 
-    await user.click(screen.getByRole("button", { name: "Accept all" }));
+    await user.click(within(await cardFor("Strong Python")).getByRole("button", { name: "Accept" }));
+    expect(screen.getByRole("button", { name: "Export tailored resume" })).toHaveProperty("disabled", true);
+    expect(screen.getByText("1 not yet decided", { exact: false })).toBeTruthy();
 
-    expect(within(await cardFor("Strong Python")).getByText("Accepted")).toBeTruthy();
-    expect(within(edited).getByText("Edited by you")).toBeTruthy(); // untouched by "accept all"
-    const view = await preview();
-    expect(within(view).getByText("My own version.")).toBeTruthy();
-    expect(within(view).getByText("Built billing APIs in Python.")).toBeTruthy();
+    await user.click(within(await cardFor("Experience with PostgreSQL")).getByRole("button", { name: "Reject" }));
+    expect(screen.getByRole("button", { name: "Export tailored resume" })).toHaveProperty("disabled", false);
+    expect(screen.queryByText(/Review every suggestion above/)).toBeNull();
   });
 
   it("exports the accepted and edited text with the right authorship, then downloads with the auth header", async () => {
@@ -147,12 +144,13 @@ describe("SuggestionsReviewScreen", () => {
       },
       "GET /versions/v1/download": {
         raw: true,
-        body: "fake docx bytes",
-        headers: { "content-disposition": 'attachment; filename="jordan-tailored.docx"' },
+        body: "fake pdf bytes",
+        headers: { "content-disposition": 'attachment; filename="jordan-tailored.pdf"' },
       },
     });
 
     await user.click(within(await cardFor("Strong Python")).getByRole("button", { name: "Accept" }));
+    await user.click(within(await cardFor("Experience with PostgreSQL")).getByRole("button", { name: "Reject" }));
     await user.click(screen.getByRole("button", { name: "Export tailored resume" }));
 
     const downloadButton = await screen.findByRole("button", { name: "Download tailored resume" });
@@ -193,6 +191,7 @@ describe("SuggestionsReviewScreen", () => {
     });
 
     await user.click(within(await cardFor("Strong Python")).getByRole("button", { name: "Accept" }));
+    await user.click(within(await cardFor("Experience with PostgreSQL")).getByRole("button", { name: "Reject" }));
     await user.click(screen.getByRole("button", { name: "Export tailored resume" }));
 
     expect(await screen.findByText("Before you download")).toBeTruthy();
@@ -220,6 +219,7 @@ describe("SuggestionsReviewScreen", () => {
     });
 
     await user.click(within(await cardFor("Strong Python")).getByRole("button", { name: "Accept" }));
+    await user.click(within(await cardFor("Experience with PostgreSQL")).getByRole("button", { name: "Reject" }));
     await user.click(screen.getByRole("button", { name: "Export tailored resume" }));
     await user.click(await screen.findByRole("button", { name: "Download anyway" }));
 
@@ -245,6 +245,7 @@ describe("SuggestionsReviewScreen", () => {
     });
 
     await user.click(within(await cardFor("Strong Python")).getByRole("button", { name: "Accept" }));
+    await user.click(within(await cardFor("Experience with PostgreSQL")).getByRole("button", { name: "Reject" }));
     await user.click(screen.getByRole("button", { name: "Export tailored resume" }));
     expect(await screen.findByText(/not applied — contains a hyperlink/)).toBeTruthy();
 

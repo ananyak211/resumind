@@ -18,6 +18,7 @@ const STATUS_LABEL: Record<SuggestionDecision["status"], string> = {
 interface Props {
   suggestion: Suggestion;
   decision: SuggestionDecision;
+  location: string | null;
   busy: boolean;
   onAccept: () => void;
   onEdit: (text: string) => void;
@@ -25,14 +26,14 @@ interface Props {
   onReset: () => void;
 }
 
-export function SuggestionCard({ suggestion, decision, busy, onAccept, onEdit, onReject, onReset }: Props) {
+export function SuggestionCard({ suggestion, decision, location, busy, onAccept, onEdit, onReject, onReset }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
 
   const headingId = `suggestion-${suggestion.bullet_id}-heading`;
   const current = candidateText(suggestion, decision);
   const { left, right } = diffWords(suggestion.original, current);
-  const rightLabel = decision.status === "edited" ? "Your edit" : "AI suggestion";
+  const rightLabel = decision.status === "edited" ? "Your edit (new)" : "AI suggestion (new)";
 
   function startEditing() {
     setDraft(current);
@@ -49,9 +50,12 @@ export function SuggestionCard({ suggestion, decision, busy, onAccept, onEdit, o
   return (
     <li className={styles.card} data-status={decision.status}>
       <div className={styles.header}>
-        <p id={headingId} className={styles.requirement}>
-          Supports: <strong>{suggestion.supporting_requirement}</strong>
-        </p>
+        <div>
+          <p id={headingId} className={styles.requirement}>
+            Supports: <strong>{suggestion.supporting_requirement}</strong>
+          </p>
+          {location && <p className={styles.location}>{location}</p>}
+        </div>
         {decision.status !== "pending" && (
           <span className={styles.statusBadge} data-status={decision.status}>
             {STATUS_LABEL[decision.status]}
@@ -85,7 +89,7 @@ export function SuggestionCard({ suggestion, decision, busy, onAccept, onEdit, o
         <>
           <div className={styles.diffGrid} aria-labelledby={headingId}>
             <div>
-              <p className={styles.diffLabel}>Original</p>
+              <p className={styles.diffLabel}>Current wording (your resume)</p>
               <p className={styles.diffText}>
                 {left.map((token, i) => (
                   <span key={i} className={token.changed ? styles.removed : undefined}>

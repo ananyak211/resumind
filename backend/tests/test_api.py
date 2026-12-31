@@ -249,12 +249,48 @@ def test_version_exports_the_accepted_changes(
     download = client.get(version["download_url"], headers=AUTH_A)
 
     assert download.status_code == 200
-    assert download.headers["content-type"] == DOCX
-    assert 'filename="resume-tailored.docx"' in download.headers["content-disposition"]
+    # The test services fixture's fake_pdf_converter passes the DOCX bytes through unchanged
+    # (real conversion shells out to LibreOffice - see tests/conftest.py), so the content here
+    # is still a real DOCX even though the response is served as "application/pdf"/".pdf".
+    assert download.headers["content-type"] == "application/pdf"
+    assert 'filename="resume-tailored.pdf"' in download.headers["content-disposition"]
     paragraphs = [p.text for p in Document(io.BytesIO(download.content)).paragraphs]
     assert paragraphs[7] == ACCEPTED["p7"]
     original = services.blobs.path(services.repo.resume("user-a", resume_id).blob_key)
     assert Document(str(original)).paragraphs[7].text == "Led migration of billing service to Python 3.11."
+
+
+def test_a_pdf_conversion_failure_is_reported_clearly_and_nothing_is_saved(tmp_path: Path, llm: Any) -> None:
+    from app.main import create_app
+    from app.services.pdf_export import PdfExportError
+    from app.storage.blobs import LocalBlobStore
+    from app.storage.repository import InMemoryRepository
+    from tests.conftest import FakeVerifier
+
+    def failing_converter(docx_path: Path) -> bytes:
+        raise PdfExportError("soffice is not available")
+
+    services = AppServices(
+        repo=InMemoryRepository(),
+        blobs=LocalBlobStore(tmp_path / "blobs"),
+        transport=llm.client,
+        pdf_converter=failing_converter,
+    )
+    app = create_app(services)
+    app.dependency_overrides[get_token_verifier] = FakeVerifier
+    client = TestClient(app)
+
+    resume_id = _upload(client, _docx_bytes(tmp_path)).json()["id"]
+    job = client.post("/jobs", json={"text": JD_TEXT, "company": "Acme"}, headers=AUTH_A).json()
+    client.get(job["status_url"], headers=AUTH_A)
+    job_id = job["job_id"]
+    client.post("/suggestions", json={"resume_id": resume_id, "job_id": job_id}, headers=AUTH_A)
+
+    response = client.post("/versions", json={"resume_id": resume_id, "job_id": job_id, "changes": {}}, headers=AUTH_A)
+
+    assert response.status_code == 502
+    assert _error_code(response) == "export_failed"
+    assert services.repo.versions_for_owner("user-a") == []  # nothing was saved
 
 
 def test_each_version_is_new_and_the_original_is_kept(

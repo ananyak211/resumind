@@ -16,18 +16,25 @@ const SUGGESTION: Suggestion = {
   supporting_requirement: "Strong Python",
 };
 
-function setup(decision: SuggestionDecision = { status: "pending" }) {
+function setup(decision: SuggestionDecision = { status: "pending" }, location: string | null = "Experience — Engineer, Acme") {
   const handlers = { onAccept: vi.fn(), onEdit: vi.fn(), onReject: vi.fn(), onReset: vi.fn() };
-  render(<SuggestionCard suggestion={SUGGESTION} decision={decision} busy={false} {...handlers} />);
+  render(<SuggestionCard suggestion={SUGGESTION} decision={decision} location={location} busy={false} {...handlers} />);
   return { ...handlers, user: userEvent.setup() };
 }
 
 describe("SuggestionCard", () => {
-  it("shows the supporting requirement and the reason", () => {
+  it("shows the supporting requirement, the reason, and where in the resume it is", () => {
     setup();
 
     expect(screen.getByText("Strong Python")).toBeTruthy();
     expect(screen.getByText("Addresses 'Strong Python'.")).toBeTruthy();
+    expect(screen.getByText("Experience — Engineer, Acme")).toBeTruthy();
+  });
+
+  it("omits the location line when none is known", () => {
+    setup({ status: "pending" }, null);
+
+    expect(screen.queryByText("Experience — Engineer, Acme")).toBeNull();
   });
 
   /** Every word is wrapped in its own <span>; a non-empty className marks it as changed. */
@@ -84,7 +91,7 @@ describe("SuggestionCard", () => {
     setup({ status: "edited", text: "Owned the billing migration end to end." });
 
     expect(screen.getByText("Edited by you")).toBeTruthy();
-    expect(screen.getByText("Your edit")).toBeTruthy(); // diff column label
+    expect(screen.getByText("Your edit (new)")).toBeTruthy(); // diff column label
     const [, edited] = screen.getAllByText(
       (_, el) => el?.tagName === "P" && (el.className as string).includes("diffText"),
     );
@@ -105,12 +112,12 @@ describe("SuggestionCard", () => {
 
   it("disables Reset while pending, and Accept/Reject once already in that state", () => {
     const { rerender } = render(
-      <SuggestionCard suggestion={SUGGESTION} decision={{ status: "pending" }} busy={false} onAccept={vi.fn()} onEdit={vi.fn()} onReject={vi.fn()} onReset={vi.fn()} />,
+      <SuggestionCard suggestion={SUGGESTION} decision={{ status: "pending" }} location={null} busy={false} onAccept={vi.fn()} onEdit={vi.fn()} onReject={vi.fn()} onReset={vi.fn()} />,
     );
     expect(screen.getByRole("button", { name: "Reset" })).toHaveProperty("disabled", true);
 
     rerender(
-      <SuggestionCard suggestion={SUGGESTION} decision={{ status: "accepted" }} busy={false} onAccept={vi.fn()} onEdit={vi.fn()} onReject={vi.fn()} onReset={vi.fn()} />,
+      <SuggestionCard suggestion={SUGGESTION} decision={{ status: "accepted" }} location={null} busy={false} onAccept={vi.fn()} onEdit={vi.fn()} onReject={vi.fn()} onReset={vi.fn()} />,
     );
     expect(screen.getByRole("button", { name: "Accept" })).toHaveProperty("disabled", true);
     expect(screen.getByRole("button", { name: "Reject" })).toHaveProperty("disabled", false);

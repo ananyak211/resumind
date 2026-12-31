@@ -119,7 +119,7 @@ describe("ResumeLibrary", () => {
       "GET /versions/v1/download": {
         raw: true,
         body: "docx bytes",
-        headers: { "content-disposition": 'attachment; filename="jordan-tailored.docx"' },
+        headers: { "content-disposition": 'attachment; filename="jordan-tailored.pdf"' },
       },
     });
 
