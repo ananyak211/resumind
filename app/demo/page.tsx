@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+import { pageMetadata } from "@/lib/site-metadata";
 
 import { DiffText } from "@/components/tailor/DiffText";
 import { LandingHeader } from "@/components/landing/Header";
@@ -7,6 +10,11 @@ import { MarketingFooter } from "@/components/marketing/Footer";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Button } from "@/components/ui/button";
 import type { JobRequirement } from "@/lib/types";
+
+export const metadata: Metadata = pageMetadata(
+  "Sample resume",
+  "See how Resumind tailors a sample resume for a job, without creating an account.",
+);
 
 const SAMPLE_REQUIREMENTS: JobRequirement[] = [
   { id: "r1", job_id: "demo", text: "Experience running A/B experiments", kind: "skill", importance: "must", keywords: ["A/B experiments"], embedding: null, created_at: "" },

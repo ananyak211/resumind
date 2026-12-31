@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AuthForm } from "@/components/auth/AuthForm";
 import { AuthSplit } from "@/components/auth/AuthSplit";
+import { pageMetadata } from "@/lib/site-metadata";
+
+export const metadata: Metadata = pageMetadata(
+  "Log in / Sign in",
+  "Log in or sign in to pick up the resume you already uploaded.",
+);
 
 export default function LoginPage() {
   return (

@@ -5,6 +5,7 @@ import "./globals.css";
 import { MotionProvider } from "@/components/marketing/MotionProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { ROOT_METADATA } from "@/lib/site-metadata";
 
 const geist = Geist({
   variable: "--font-sans",
@@ -24,10 +25,7 @@ const instrument = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-export const metadata: Metadata = {
-  title: "Resumind",
-  description: "Tailor your resume for every job, using only facts you already have.",
-};
+export const metadata: Metadata = ROOT_METADATA;
 
 export default function RootLayout({
   children,
