@@ -68,7 +68,7 @@ export function InterviewPrepPage({ applicationId }: { applicationId: string }) 
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-xl font-semibold">{application.job?.title ?? "Interview prep"}</h2>
+      <h2 className="font-display text-2xl">{application.job?.title ?? "Interview prep"}</h2>
 
       {application.interviews.length === 0 ? (
         <p className="text-sm text-muted-foreground">Add an interview round on this application&apos;s tracker card first.</p>
@@ -105,7 +105,7 @@ export function InterviewPrepPage({ applicationId }: { applicationId: string }) 
       {content && (
         <div className="flex flex-col gap-6">
           <section>
-            <h3 className="mb-2 text-sm font-semibold">Questions</h3>
+            <h3 className="mb-2 font-display text-lg">Questions</h3>
             <div className="flex flex-col gap-3">
               {content.questions.map((q, i) => (
                 <div key={i} className="rounded-lg border border-border p-3">
@@ -125,7 +125,7 @@ export function InterviewPrepPage({ applicationId }: { applicationId: string }) 
 
           {content.gap_prep.length > 0 && (
             <section>
-              <h3 className="mb-2 text-sm font-semibold">Gap prep</h3>
+              <h3 className="mb-2 font-display text-lg">Gap prep</h3>
               <div className="flex flex-col gap-2">
                 {content.gap_prep.map((g, i) => (
                   <div key={i} className="rounded-lg border border-border p-3 text-sm">
@@ -139,7 +139,7 @@ export function InterviewPrepPage({ applicationId }: { applicationId: string }) 
 
           {content.defend_your_resume.length > 0 && (
             <section>
-              <h3 className="mb-2 text-sm font-semibold">Defend your resume</h3>
+              <h3 className="mb-2 font-display text-lg">Defend your resume</h3>
               <div className="flex flex-col gap-2">
                 {content.defend_your_resume.map((d, i) => (
                   <div key={i} className="rounded-lg border border-border p-3 text-sm">
@@ -157,7 +157,7 @@ export function InterviewPrepPage({ applicationId }: { applicationId: string }) 
 
           {content.questions_to_ask.length > 0 && (
             <section>
-              <h3 className="mb-2 text-sm font-semibold">Questions to ask</h3>
+              <h3 className="mb-2 font-display text-lg">Questions to ask</h3>
               <ul className="list-disc pl-5 text-sm">
                 {content.questions_to_ask.map((q, i) => (
                   <li key={i}>{q}</li>
@@ -167,7 +167,7 @@ export function InterviewPrepPage({ applicationId }: { applicationId: string }) 
           )}
 
           <section>
-            <h3 className="mb-2 text-sm font-semibold">Practice mode</h3>
+            <h3 className="mb-2 font-display text-lg">Practice mode</h3>
             <PracticeMode questions={content.questions.map((q) => q.question)} />
           </section>
         </div>

@@ -73,7 +73,7 @@ export function AuthForm({ mode }: Props) {
 
   if (sent) {
     return (
-      <p role="status" className="rounded-[10px] border border-border bg-muted/40 px-3 py-3 text-sm text-muted-foreground">
+      <p role="status" className="rounded-[10px] border border-border bg-[#d6f3ff] px-4 py-3 text-sm text-foreground">
         Check your email for a sign-in link.
       </p>
     );
@@ -84,14 +84,14 @@ export function AuthForm({ mode }: Props) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-3" noValidate>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" autoComplete="email" disabled={busy} {...form.register("email")} />
+          <Input id="email" type="email" autoComplete="email" disabled={busy} className="h-11 rounded-lg px-3" {...form.register("email")} />
           {form.formState.errors.email && (
             <p role="alert" className="text-sm text-danger">
               {form.formState.errors.email.message}
             </p>
           )}
         </div>
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" size="lg" disabled={busy}>
           {busy ? "Sending…" : mode === "signup" ? "Sign up with email" : "Send me a sign-in link"}
         </Button>
       </form>
@@ -100,7 +100,7 @@ export function AuthForm({ mode }: Props) {
         or
         <span className="h-px flex-1 bg-border" />
       </div>
-      <Button type="button" variant="outline" disabled={busy} onClick={withGoogle}>
+      <Button type="button" variant="outline" size="lg" disabled={busy} onClick={withGoogle}>
         Continue with Google
       </Button>
       {error && (

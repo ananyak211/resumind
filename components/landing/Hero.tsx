@@ -20,7 +20,7 @@ export function LandingHero() {
           initial={enter}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0.15 : 0.4, ease: EASE }}
-          className="rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground"
+          className="font-italic rounded-full border border-border bg-secondary px-3 py-1 text-sm text-muted-foreground"
         >
           Free during beta
         </motion.p>
@@ -36,7 +36,7 @@ export function LandingHero() {
           initial={enter}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduced ? 0.15 : 0.45, delay: reduced ? 0 : 0.1, ease: EASE }}
-          className="max-w-2xl text-base text-muted-foreground sm:text-lg"
+          className="font-italic max-w-2xl text-lg text-muted-foreground sm:text-xl"
         >
           Upload your resume once, paste a job description, and review suggestions that keep your original format.
           Every change uses only facts already in the file.

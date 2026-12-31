@@ -9,6 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: ui-monospace, monospace;
   --font-heading: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -59,26 +60,26 @@
 }
 
 :root {
-  /* App tokens — PRD 3.6 (31 Dec 2026 revamp) */
-  --background: #f6f4f0;
-  --foreground: #1c1917;
+  /* App tokens — PRD 3.6 (31 Dec 2026 white canvas pass) */
+  --background: #f7fbff;
+  --foreground: #0b1f3a;
   --card: #ffffff;
-  --card-foreground: #1c1917;
+  --card-foreground: #0b1f3a;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --secondary: #efece6;
-  --secondary-foreground: #1c1917;
-  --muted: #efece6;
-  --muted-foreground: #57534e;
-  --accent: #efece6;
-  --accent-foreground: #1c1917;
+  --popover-foreground: #0b1f3a;
+  --primary: #155eef;
+  --primary-foreground: #ffffff;
+  --secondary: #d6f3ff;
+  --secondary-foreground: #0b1f3a;
+  --muted: #eef6ff;
+  --muted-foreground: #4b5d73;
+  --accent: #e4ffd6;
+  --accent-foreground: #0b1f3a;
   --destructive: #be123c;
   --destructive-foreground: #ffffff;
-  --border: #e7e5e4;
-  --input: #e7e5e4;
-  --ring: #18181b;
+  --border: #d5e4f2;
+  --input: #d5e4f2;
+  --ring: #155eef;
   --radius: 0.625rem; /* 10px app cards */
 
   --success: #0f766e;
@@ -90,49 +91,49 @@
   --diff-insert: #dcfce7;
   --diff-remove: #fee2e2;
 
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: #fafaf9;
-  --sidebar-foreground: #1c1917;
-  --sidebar-primary: #18181b;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #efece6;
-  --sidebar-accent-foreground: #1c1917;
-  --sidebar-border: #e7e5e4;
-  --sidebar-ring: #18181b;
+  --chart-1: #155eef;
+  --chart-2: #ff4d8d;
+  --chart-3: #12b76a;
+  --chart-4: #ff8a1f;
+  --chart-5: #22c3ee;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1f3a;
+  --sidebar-primary: #155eef;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f4ff;
+  --sidebar-accent-foreground: #0b1f3a;
+  --sidebar-border: #d5e4f2;
+  --sidebar-ring: #155eef;
 }
 
 .marketing {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #18181b;
-  --card-foreground: #fafafa;
-  --popover: #18181b;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #09090b;
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
-  --destructive: #fb7185;
-  --destructive-foreground: #09090b;
-  --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 14%);
-  --ring: #fafafa;
-  --success: #2dd4bf;
-  --success-foreground: #042f2e;
-  --warning: #fbbf24;
-  --warning-foreground: #451a03;
-  --danger: #fb7185;
-  --danger-foreground: #4c0519;
-  --diff-insert: #052e1f;
-  --diff-remove: #450a1a;
+  --background: #ffffff;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f3a;
+  --primary: #155eef;
+  --primary-foreground: #ffffff;
+  --secondary: #d6f3ff;
+  --secondary-foreground: #0b1f3a;
+  --muted: #eef6ff;
+  --muted-foreground: #4b5d73;
+  --accent: #e4ffd6;
+  --accent-foreground: #0b1f3a;
+  --destructive: #be123c;
+  --destructive-foreground: #ffffff;
+  --border: #d5e4f2;
+  --input: #d5e4f2;
+  --ring: #155eef;
+  --success: #0f766e;
+  --success-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --danger: #be123c;
+  --danger-foreground: #ffffff;
+  --diff-insert: #dcfce7;
+  --diff-remove: #fee2e2;
 }
 
 .dark {
@@ -187,15 +188,16 @@
   html {
     @apply font-sans;
     font-size: 15px;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5.5rem;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground font-sans;
   }
   html:has(.marketing),
   html:has(.marketing) body {
-    background: #09090b;
-    color: #fafafa;
+    background: #ffffff;
+    color: #0b1f3a;
   }
   h1,
   h2,
@@ -214,6 +216,11 @@
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
+  .font-italic {
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -227,22 +234,27 @@
   }
 }
 
-/* Light paper island for resume preview and product mocks on dark marketing pages. */
+/* Light paper island for resume preview and product mocks. */
 .paper {
   --background: #ffffff;
-  --foreground: #1c1917;
+  --foreground: #0b1f3a;
   --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f5f4;
-  --muted-foreground: #57534e;
-  --border: #e7e5e4;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
+  --card-foreground: #0b1f3a;
+  --muted: #eef6ff;
+  --muted-foreground: #4b5d73;
+  --border: #d5e4f2;
+  --primary: #155eef;
+  --primary-foreground: #ffffff;
   --success: #0f766e;
   --warning: #b45309;
   --danger: #be123c;
   --diff-insert: #dcfce7;
   --diff-remove: #fee2e2;
   background: #ffffff;
-  color: #1c1917;
+  color: #0b1f3a;
 }
+
+.block-peach { background: #ffe0f0; }
+.block-mint { background: #e4ffd6; }
+.block-lilac { background: #ffe8cc; }
+.block-sky { background: #d6f3ff; }

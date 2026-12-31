@@ -87,7 +87,7 @@ export function CoverLetterDetail({ id }: { id: string }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">
+          <h2 className="font-display text-2xl">
             {data.job?.title ?? "Cover letter"} {data.job?.company ? `· ${data.job.company}` : ""}
           </h2>
           <p className="text-xs text-muted-foreground capitalize">

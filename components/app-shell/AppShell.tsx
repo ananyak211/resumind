@@ -19,7 +19,7 @@ export function AppShell({ children, userEmail, usage }: Props) {
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen bg-[#f7fbff] text-foreground">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title={titleForPath(pathname)} usage={usage} userEmail={userEmail} />

@@ -172,14 +172,14 @@ touches it.
 
 | Token | Value |
 |---|---|
-| Font | Geist for UI and resume body; Bricolage Grotesque 700 / 800 for headlines on every page. Body 15 px, small 13 px. App headings 18 / 24 / 32 px at weight 700. Marketing hero 40 / 56 / 72 px at weight 800 |
-| Marketing canvas | Near-black #09090B, off-white text #FAFAFA, muted #A1A1AA, cards #18181B |
-| Marketing CTA | Off-white fill #FAFAFA, near-black label #09090B |
-| App primary | Near-black #18181B (hover #27272A) |
+| Font | Geist for UI and resume body; Instrument Serif italic for marketing supporting lines; Bricolage Grotesque 700 / 800 for headlines on every page. Body 15 px, small 13 px. App headings 18 / 24 / 32 px at weight 700. Marketing hero 40 / 56 / 72 px at weight 800 |
+| Marketing canvas | White #FFFFFF, ink text #0B1F3A, muted #4B5D73, white cards |
+| Marketing CTA | Electric blue #155EEF fill, white label #FFFFFF |
+| App primary | Electric blue #155EEF (hover #1248C7) |
 | Accent | Teal #0D9488 for success states and "Met" |
 | Warning / Partial | Amber #D97706 |
 | Danger / Missing | Rose #E11D48 |
-| Neutrals | Warm stone: page background #F6F4F0, cards #FFFFFF, borders #E7E5E4 |
+| Neutrals | Cool white: page background #F7FBFF, cards #FFFFFF, borders #D5E4F2 |
 | Radius | 10 px app cards, 8 px inputs, full pill for buttons and chips |
 | Spacing | 4 px base scale |
 | Diff colours | Inserted text: green highlight #DCFCE7; removed text: red strikethrough #FEE2E2 |

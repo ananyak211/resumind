@@ -11,7 +11,7 @@ export function MobileTabBar() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-10 flex h-16 items-stretch border-t border-border bg-card/95 backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 flex h-16 items-stretch border-t border-border bg-white/95 backdrop-blur-md md:hidden"
       aria-label="Primary"
     >
       {MOBILE_TAB_NAV.map((item) => {

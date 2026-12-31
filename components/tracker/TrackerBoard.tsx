@@ -79,7 +79,12 @@ export function TrackerBoard() {
       </div>
 
       {applications === null && <p aria-live="polite">Loading…</p>}
-      {applications?.length === 0 && <p className="text-sm text-muted-foreground">No applications yet.</p>}
+      {applications?.length === 0 && (
+        <div className="rounded-[10px] border border-border bg-white p-6">
+          <h2 className="font-display text-2xl">No applications yet</h2>
+          <p className="font-italic mt-2 text-base text-muted-foreground">Save a job or add one manually to start tracking.</p>
+        </div>
+      )}
 
       {applications && applications.length > 0 && view === "board" && <KanbanBoard applications={applications} onMove={move} onOpen={setOpenId} />}
       {applications && applications.length > 0 && view === "table" && <ApplicationsTable applications={applications} onOpen={setOpenId} />}
