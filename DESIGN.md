@@ -71,7 +71,7 @@ Firecrawl branding extraction was unavailable (credits exhausted). Hex values be
 ## Layout
 
 - Marketing: sticky translucent header, thick grotesque hero, product workspace mock in the first screen, editorial problem rows, a moving how-it-works panel, a bento feature grid, full-width trust statements, pricing / FAQ / final CTA, ice-blue footer with a blue wordmark.
-- Auth: split screen with a navy proof rail on desktop and the magic-link form on the right. Login and signup share the marketing header and footer, and link to each other.
+- Auth: split screen with a navy proof rail on desktop and the email-and-password form on the right. Login and signup share the marketing header and footer, and link to each other.
 - Onboarding, demo, privacy, and terms use the same marketing header and footer as the landing page.
 - App: collapsible sidebar, top bar with one page title, mobile bottom tabs. White cards on the cool canvas, display headings, and a navy lead panel on the dashboard. Resume preview stays on a light paper surface.
 

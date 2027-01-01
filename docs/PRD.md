@@ -121,7 +121,7 @@ flowchart LR
 
 | ID | Requirement | Priority |
 |---|---|---|
-| PF-1 | Sign up and log in with email magic link or Google | Must |
+| PF-1 | Sign up and log in with email and password. If the account does not exist, create it. No magic link and no Google. | Must |
 | PF-2 | Sample-resume demo without an account; work is kept and moved to the account on sign-up | Should |
 | PF-3 | Log out, delete account, export all data (JSON + files) from Settings | Must |
 | PF-4 | Sessions expire after 30 days of inactivity | Must |
@@ -528,11 +528,11 @@ flowchart TD
 |---|---|
 | Web app and API | Next.js 15 (App Router), TypeScript, Tailwind CSS, shadcn/ui, React Hook Form + Zod, TanStack Query |
 | Documents | Inside the Next.js app (`lib/doc`): DOCX read and in-place edit (JSZip + XML DOM), PDF text (pdfjs), DOCX → PDF and page counts (headless Chromium) |
-| Database, auth, storage | Supabase: Postgres with pgvector, Auth (magic link + Google), Storage (private buckets), row-level security |
+| Database, auth, storage | Supabase: Postgres with pgvector, Auth (email + password), Storage (private buckets), row-level security |
 | Background jobs | Inngest (parse, analyse, tailor, export, recommendations refresh, reminders) |
 | AI | One LLM provider with JSON-schema structured outputs behind an `llm` adapter; embeddings from the same provider |
 | Jobs data | A job-listing API (JSearch, Adzuna or Jooble) for Module 8 |
-| Email | Resend (magic links, reminders, digests) |
+| Email | Resend (reminders, digests) |
 | Analytics and errors | PostHog, Sentry; Langfuse for prompt traces |
 | Hosting | Vercel (web app, API, document parsing and PDF rendering) |
 

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata: Metadata = pageMetadata(
   "Get started",
-  "Create a Resumind account and tailor your resume for every job, using only facts you already have.",
+  "Create a Resumind account with email and password, then tailor your resume for every job.",
 );
 
 export default function SignupPage() {

@@ -14,7 +14,7 @@ Around the core tailoring loop sit eleven modules, shipped across three releases
 
 | Module | What | Release |
 |---|---|---|
-| Platform | Landing, auth (Supabase magic link), onboarding, dashboard, settings | R1 |
+| Platform | Landing, auth (Supabase email and password), onboarding, dashboard, settings | R1 |
 | 1 · Upload | Parses a DOCX/PDF resume into structured sections, entries, bullets | R1 |
 | 2 · Editor & export | Edit parsed content; export DOCX (edited in place) or PDF | R1 |
 | 3 · Analysis | A quality score with prioritised, fixable issues | R1 |
@@ -80,7 +80,7 @@ flowchart TB
     Supabase[("Supabase\nPostgres + pgvector, Auth, Storage, RLS")]
     LLM[["LLM provider via OpenRouter\n(openai SDK, lib/llm/client.ts)"]]
     JobsAPI[["Job-listing API (JSearch)"]]
-    Resend[["Resend — magic links, reminders"]]
+    Resend[["Resend — reminders"]]
 
     User --> Routes
     Routes --> Validator
@@ -129,7 +129,7 @@ sequenceDiagram
 |---|---|
 | Web app and API | Next.js 15 (App Router), TypeScript strict, Tailwind CSS, shadcn/ui, React Hook Form + Zod, TanStack Query |
 | Documents | `lib/doc`, in the same Next.js app: JSZip + xmldom (DOCX read and in-place edit), pdfjs (PDF text), headless Chromium via Playwright + `@sparticuz/chromium` (DOCX → PDF and page counts), bundled width-matched fonts for Calibri/Cambria/Arial/Times/Georgia |
-| Database, auth, storage | Supabase: Postgres + pgvector, Auth (magic link), Storage (private buckets), row-level security |
+| Database, auth, storage | Supabase: Postgres + pgvector, Auth (email and password), Storage (private buckets), row-level security |
 | Background jobs | Inngest: parse, analyse, tailor, export, recommendations refresh, reminders |
 | AI | One LLM provider behind `lib/llm` (OpenRouter via the `openai` SDK), JSON-schema structured outputs, embeddings from the same provider |
 | Jobs data | JSearch (RapidAPI) for Module 8 |
@@ -177,8 +177,8 @@ for f in supabase/migrations/*.sql; do
 done
 ```
 
-In Supabase's dashboard, under Authentication, enable the magic-link (email OTP) provider and
-set the Site URL to your app's URL (`http://localhost:3000` for local dev).
+In Supabase's dashboard, under Authentication, enable the Email provider with password sign-in
+and set the Site URL to your app's URL (`http://localhost:3000` for local dev).
 
 Environment variables (`.env.local`, see `.env.local.example` for the full annotated list):
 

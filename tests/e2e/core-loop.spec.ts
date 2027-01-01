@@ -14,12 +14,9 @@ import { expect, test } from "@playwright/test";
  * calls `createServerClient` unconditionally), confirmed by running `npm run dev` here and
  * requesting `/`. None of that exists in this sandbox.
  *
- * Magic-link sign-up also can't be driven headlessly without either: (a) an inbox the test can
- * read the link from, or (b) a test-only bypass (e.g. Supabase's local `inbucket`/Mailpit, or
- * creating a pre-confirmed session via the admin API and injecting its cookie before
- * navigating). This spec takes approach (b) - `signUpAndGetSession` below - since it's the
- * only one that doesn't depend on a real mail server being reachable from the test runner.
- * Swap it for whatever your environment's auth bypass actually is if this differs.
+ * Email-and-password sign-up can be driven from the form when a real Supabase project is
+ * configured and email confirmation is off. If confirmation is on, complete the session
+ * through the admin API and inject its cookie before navigating.
  */
 
 const SAMPLE_RESUME = path.join(__dirname, "..", "fixtures", "sample-resume.docx");
@@ -42,8 +39,8 @@ test("core loop: sign up -> upload -> review -> paste JD -> accept suggestions -
   await page.goto("/signup");
   await expect(page.getByRole("heading")).toBeVisible();
   await page.getByLabel(/email/i).fill(email);
-  await page.getByRole("button", { name: /send|continue|sign up/i }).click();
-  // A real run must complete the magic-link/session step here before continuing.
+  await page.getByLabel(/password/i).fill("e2e-password");
+  await page.getByRole("button", { name: /create account|sign in/i }).click();
 
   // --- Upload (Module 1, M1-1) ------------------------------------------------------------
   await page.goto("/onboarding");

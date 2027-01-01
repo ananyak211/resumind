@@ -64,11 +64,11 @@ Module 4 is the core and ships first with everything it depends on (full detail:
 |---|---|
 | Web app and API | Next.js 15 (App Router), TypeScript, Tailwind CSS, shadcn/ui, React Hook Form + Zod, TanStack Query |
 | Documents | `lib/doc` inside the Next.js app: JSZip + xmldom (DOCX read and in-place edit), pdfjs (PDF text), headless Chromium via Playwright + `@sparticuz/chromium` (DOCX → PDF, page counts) |
-| Database, auth, storage | Supabase: Postgres with pgvector, Auth (magic link + Google), Storage (private buckets), row-level security |
+| Database, auth, storage | Supabase: Postgres with pgvector, Auth (email + password), Storage (private buckets), row-level security |
 | Background jobs | Inngest (parse, analyse, tailor, export, recommendations refresh, reminders) |
 | AI | One LLM provider with JSON-schema structured outputs behind an `llm` adapter; embeddings from the same provider |
 | Jobs data | A job-listing API (JSearch, Adzuna or Jooble) for Module 8 |
-| Email | Resend (magic links, reminders, digests) |
+| Email | Resend (reminders, digests) |
 | Analytics and errors | PostHog, Sentry; Langfuse for prompt traces |
 | Hosting | Vercel (everything; no separate document service) |
 

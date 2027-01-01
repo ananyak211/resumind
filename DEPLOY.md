@@ -29,13 +29,12 @@ Three pieces, deployed in this order (each depends on the one before it):
 3. Settings → API: copy the Project URL, the `anon`/publishable key, and the
    `service_role`/secret key. These become `NEXT_PUBLIC_SUPABASE_URL`,
    `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
-4. Authentication → Providers: enable **Email** (magic link). Authentication → URL
-   Configuration:
-   - **Site URL**: your production domain (e.g. `https://resumind.app`) - this is what
-     `supabase.auth.signInWithOtp()`'s magic-link email redirects to by default.
+4. Authentication → Providers: enable **Email** with password sign-in. Turn off magic link
+   and Google. Authentication → URL Configuration:
+   - **Site URL**: your production domain (e.g. `https://resumind.app`).
    - **Redirect URLs**: add `https://resumind.app/auth/callback` (and your Vercel preview
-     domain pattern, e.g. `https://resumind-*.vercel.app/auth/callback`, if you want magic
-     links to work on preview deployments too).
+     domain pattern, e.g. `https://resumind-*.vercel.app/auth/callback`) if email
+     confirmation is enabled.
 5. Never commit or log the database password or the `service_role` key. Rotate the
    `service_role` key in the dashboard if it's ever pasted somewhere outside an env var store.
 
@@ -103,7 +102,7 @@ Redirect URLs if you haven't already.
 
 - [ ] `curl https://<your-domain>/api/inngest` returns Inngest's introspection JSON (confirms
       the route is live and the signing key is valid).
-- [ ] Sign up with a real email and confirm the magic link arrives and logs you in.
+- [ ] Sign up with a real email and password and confirm the session lands on the dashboard.
 - [ ] Upload a resume and confirm it reaches "parsed" (exercises upload → Inngest → `lib/doc`
       parsing end to end, including the Chromium page-count check for a DOCX).
 - [ ] Export a version as PDF and open it (proves Chromium runs in the deployed functions).

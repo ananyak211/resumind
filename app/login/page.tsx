@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata: Metadata = pageMetadata(
   "Log in / Sign in",
-  "Log in or sign in to pick up the resume you already uploaded.",
+  "Sign in with your email and password to pick up the resume you already uploaded.",
 );
 
 export default function LoginPage() {

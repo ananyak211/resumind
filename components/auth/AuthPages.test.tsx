@@ -7,13 +7,14 @@ import SignupPage from "@/app/signup/page";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }));
 
 vi.mock("@/lib/supabase/client", () => ({
   createClient: () => ({
     auth: {
-      signInWithOtp: async () => ({ error: null }),
-      signInWithOAuth: async () => ({ error: null }),
+      signInWithPassword: async () => ({ data: { session: { id: "s1" } }, error: null }),
+      signUp: async () => ({ data: { session: { id: "s2" } }, error: null }),
     },
   }),
 }));
@@ -36,23 +37,30 @@ beforeAll(() => {
 afterEach(cleanup);
 
 describe("Auth pages", () => {
-  it("renders the split signup page with a login cross-link", () => {
+  it("renders the split signup page with email, password, and a login cross-link", () => {
     render(<SignupPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Get started" })).not.toBeNull();
     expect(screen.getAllByText("Your format stays yours").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Facts only").length).toBeGreaterThan(0);
     expect(screen.getAllByText("You approve every change").length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: "Sign up with email" })).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Continue with Google" })).not.toBeNull();
+    expect(screen.getByLabelText("Email")).not.toBeNull();
+    expect(screen.getByLabelText("Password")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Create account" })).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "Continue with Google" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /sign-in link|magic/i })).toBeNull();
     expect(screen.getAllByRole("link", { name: "Log in / Sign in" }).some((link) => link.getAttribute("href") === "/login")).toBe(true);
   });
 
-  it("renders the login page with a signup cross-link", () => {
+  it("renders the login page with email, password, and a signup cross-link", () => {
     render(<LoginPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Log in / Sign in" })).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Send me a sign-in link" })).not.toBeNull();
+    expect(screen.getByLabelText("Email")).not.toBeNull();
+    expect(screen.getByLabelText("Password")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Sign in" })).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "Continue with Google" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /sign-in link/i })).toBeNull();
     expect(screen.getAllByRole("link", { name: "Get started" }).some((link) => link.getAttribute("href") === "/signup")).toBe(true);
   });
 });
